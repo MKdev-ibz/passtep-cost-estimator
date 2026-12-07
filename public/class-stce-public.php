@@ -16,12 +16,55 @@ class STCE_Public {
         add_shortcode( 'step-cost-estimator', array( $this, 'render_shortcode' ) );
     }
 
+    /**
+     * Registra los recursos y solo los encola donde hay simulador.
+     *
+     * En entradas y páginas con el shortcode se encolan aquí para que el CSS vaya en el <head>.
+     * En otros sitios (widgets, plantillas) los encola render_shortcode() al pintarse.
+     */
     public function enqueue_assets() {
-        wp_enqueue_style( 'stce-style', STCE_URL . 'assets/css/stce.css', array(), STCE_VERSION );
-        wp_enqueue_script( 'stce-script', STCE_URL . 'assets/js/stce.js', array(), STCE_VERSION, true );
+        wp_register_style( 'stce-style', STCE_URL . 'assets/css/stce.css', array(), STCE_VERSION );
+        wp_register_script( 'stce-script', STCE_URL . 'assets/js/stce.js', array(), STCE_VERSION, true );
+
+        $post = get_post();
+        if ( is_singular() && $post instanceof WP_Post && has_shortcode( $post->post_content, 'step-cost-estimator' ) ) {
+            $this->enqueue_for_calculator();
+        }
+    }
+
+    /**
+     * Encola CSS y JS del simulador y le pasa textos, idioma y moneda (una sola vez).
+     */
+    private function enqueue_for_calculator() {
+        wp_enqueue_style( 'stce-style' );
+        wp_enqueue_script( 'stce-script' );
+
+        if ( wp_scripts()->get_data( 'stce-script', 'data' ) ) {
+            return;
+        }
+
+        $config = $this->get_calculator_config_array();
+        wp_localize_script(
+            'stce-script',
+            'stceData',
+            array(
+                'locale'   => str_replace( '_', '-', determine_locale() ),
+                'currency' => isset( $config['currency'] ) ? (string) $config['currency'] : 'EUR',
+                'i18n'     => array(
+                    'invalidConfig' => __( 'La configuración del simulador no es válida.', 'step-cost-estimator' ),
+                    'previous'      => __( 'Anterior', 'step-cost-estimator' ),
+                    'next'          => __( 'Siguiente', 'step-cost-estimator' ),
+                    'finish'        => __( 'Finalizar', 'step-cost-estimator' ),
+                    /* translators: 1: current step, 2: total steps. */
+                    'stepOf'        => __( 'Paso %1$d de %2$d', 'step-cost-estimator' ),
+                    'totalNote'     => __( 'Total calculado en función de tus selecciones.', 'step-cost-estimator' ),
+                ),
+            )
+        );
     }
 
     public function render_shortcode( $atts = array() ) {
+        $this->enqueue_for_calculator();
         $config = $this->get_calculator_config_array();
         $title = isset( $config['title'] ) ? $config['title'] : __( 'Simulador de costos', 'step-cost-estimator' );
         $description = isset( $config['description'] ) ? $config['description'] : __( 'Elige tus servicios y recibe una estimación instantánea.', 'step-cost-estimator' );

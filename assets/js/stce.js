@@ -1,13 +1,25 @@
 (function (document) {
     'use strict';
 
+    var I18N = window.stceData && window.stceData.i18n ? window.stceData.i18n : {};
+    var LOCALE = window.stceData && window.stceData.locale ? window.stceData.locale : 'es-ES';
+    var CURRENCY = window.stceData && window.stceData.currency ? window.stceData.currency : 'EUR';
+
+    function t(key, fallback) {
+        return I18N[key] || fallback;
+    }
+
     function formatCurrency(value) {
-        return new Intl.NumberFormat('es-ES', {
-            style: 'currency',
-            currency: 'EUR',
-            minimumFractionDigits: 0,
-            maximumFractionDigits: 0,
-        }).format(value);
+        try {
+            return new Intl.NumberFormat(LOCALE, {
+                style: 'currency',
+                currency: CURRENCY,
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0,
+            }).format(value);
+        } catch (error) {
+            return String(Math.round(value)) + ' ' + CURRENCY;
+        }
     }
 
     function getConfig(container) {
@@ -193,7 +205,10 @@
 
     function renderCalculator(container, config) {
         if (!config || !config.steps) {
-            container.innerHTML = '<p>La configuración del simulador no es válida.</p>';
+            var invalid = document.createElement('p');
+            invalid.textContent = t('invalidConfig', 'La configuración del simulador no es válida.');
+            container.innerHTML = '';
+            container.appendChild(invalid);
             return;
         }
 
@@ -234,12 +249,12 @@
         var backButton = document.createElement('button');
         backButton.type = 'button';
         backButton.className = 'stce-step-button';
-        backButton.textContent = 'Anterior';
+        backButton.textContent = t('previous', 'Anterior');
 
         var nextButton = document.createElement('button');
         nextButton.type = 'button';
         nextButton.className = 'stce-step-button button-primary';
-        nextButton.textContent = 'Siguiente';
+        nextButton.textContent = t('next', 'Siguiente');
 
         actionBar.appendChild(backButton);
         actionBar.appendChild(nextButton);
@@ -259,9 +274,9 @@
             steps.forEach(function (stepElement, index) {
                 stepElement.style.display = index === currentStep ? 'block' : 'none';
             });
-            stepProgress.textContent = 'Paso ' + (currentStep + 1) + ' de ' + steps.length;
+            stepProgress.textContent = t('stepOf', 'Paso %1$d de %2$d').replace('%1$d', currentStep + 1).replace('%2$d', steps.length);
             backButton.disabled = currentStep === 0;
-            nextButton.textContent = currentStep === steps.length - 1 ? 'Finalizar' : 'Siguiente';
+            nextButton.textContent = currentStep === steps.length - 1 ? t('finish', 'Finalizar') : t('next', 'Siguiente');
             renderTotalVisibility();
         }
 
@@ -269,7 +284,7 @@
             if (showFinalTotal) {
                 totalBox.style.display = 'block';
                 totalElement.textContent = formatCurrency(currentTotal);
-                resultsElement.textContent = 'Total calculado en función de tus selecciones.';
+                resultsElement.textContent = t('totalNote', 'Total calculado en función de tus selecciones.');
             } else {
                 totalBox.style.display = 'none';
                 totalElement.textContent = '0';

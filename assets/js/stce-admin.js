@@ -1,10 +1,13 @@
 (function ($) {
     'use strict';
 
+    var __ = wp.i18n.__;
+    var sprintf = wp.i18n.sprintf;
+
     var FIELD_TYPE_LABELS = {
-        select: 'Desplegable',
-        checkbox: 'Casilla',
-        number: 'Número',
+        select: __('Desplegable', 'step-cost-estimator'),
+        checkbox: __('Casilla', 'step-cost-estimator'),
+        number: __('Número', 'step-cost-estimator'),
     };
 
     var DEFAULT_STYLES = {
@@ -155,30 +158,30 @@
         var errors = [];
 
         if (!config.title) {
-            errors.push('El título no puede estar vacío.');
+            errors.push(__('El título no puede estar vacío.', 'step-cost-estimator'));
         }
 
         (config.steps || []).forEach(function (step, stepIndex) {
             if (!step.title) {
-                errors.push('El paso ' + (stepIndex + 1) + ' debe tener un título.');
+                errors.push(sprintf(/* translators: %d: step number. */ __('El paso %d debe tener un título.', 'step-cost-estimator'), stepIndex + 1));
             }
 
             (step.fields || []).forEach(function (field, fieldIndex) {
                 if (!field.id) {
-                    errors.push('El campo ' + (fieldIndex + 1) + ' del paso ' + (stepIndex + 1) + ' debe tener una clave.');
+                    errors.push(sprintf(/* translators: 1: field number, 2: step number. */ __('El campo %1$d del paso %2$d debe tener una clave.', 'step-cost-estimator'), fieldIndex + 1, stepIndex + 1));
                 }
 
                 if (ids[field.id]) {
-                    errors.push('La clave "' + field.id + '" se usa más de una vez. Usa claves únicas.');
+                    errors.push(sprintf(/* translators: %s: field key. */ __('La clave "%s" se usa más de una vez. Usa claves únicas.', 'step-cost-estimator'), field.id));
                 }
                 ids[field.id] = true;
 
                 if (!field.label) {
-                    errors.push('El campo "' + field.id + '" debe tener una etiqueta.');
+                    errors.push(sprintf(/* translators: %s: field key. */ __('El campo "%s" debe tener una etiqueta.', 'step-cost-estimator'), field.id));
                 }
 
                 if (field.type === 'select' && (!Array.isArray(field.options) || field.options.length === 0)) {
-                    errors.push('El campo "' + field.id + '" debe tener al menos una opción.');
+                    errors.push(sprintf(/* translators: %s: field key. */ __('El campo "%s" debe tener al menos una opción.', 'step-cost-estimator'), field.id));
                 }
             });
         });
@@ -247,7 +250,7 @@
 
         var labelInput = document.createElement('input');
         labelInput.type = 'text';
-        labelInput.placeholder = 'Etiqueta de opción';
+        labelInput.placeholder = __('Etiqueta de opción', 'step-cost-estimator');
         labelInput.value = option.label || '';
         labelInput.addEventListener('input', function () {
             updateConfig(function (config) {
@@ -259,7 +262,7 @@
         priceInput.type = 'number';
         priceInput.min = '0';
         priceInput.step = '0.01';
-        priceInput.placeholder = 'Precio';
+        priceInput.placeholder = __('Precio', 'step-cost-estimator');
         priceInput.value = option.price !== undefined ? option.price : 0;
         priceInput.addEventListener('input', function () {
             updateConfig(function (config) {
@@ -267,7 +270,7 @@
             });
         });
 
-        var removeButton = createButton('Eliminar opción', 'stce-admin-remove-button');
+        var removeButton = createButton(__('Eliminar opción', 'step-cost-estimator'), 'stce-admin-remove-button');
         removeButton.addEventListener('click', function () {
             updateConfig(function (config) {
                 config.steps[stepIndex].fields[fieldIndex].options.splice(optionIndex, 1);
@@ -289,10 +292,10 @@
         fieldHeader.className = 'stce-admin-card-header';
 
         var title = document.createElement('strong');
-        title.textContent = 'Campo ' + (fieldIndex + 1);
+        title.textContent = sprintf(/* translators: %d: field number. */ __('Campo %d', 'step-cost-estimator'), fieldIndex + 1);
         fieldHeader.appendChild(title);
 
-        var removeField = createButton('Eliminar campo', 'stce-admin-remove-button');
+        var removeField = createButton(__('Eliminar campo', 'step-cost-estimator'), 'stce-admin-remove-button');
         removeField.addEventListener('click', function () {
             updateConfig(function (config) {
                 config.steps[stepIndex].fields.splice(fieldIndex, 1);
@@ -301,8 +304,8 @@
         fieldHeader.appendChild(removeField);
         fieldCard.appendChild(fieldHeader);
 
-        var idInput = createInput('Clave del campo', field.id || '');
-        idInput.input.placeholder = 'por ejemplo: service_type';
+        var idInput = createInput(__('Clave del campo', 'step-cost-estimator'), field.id || '');
+        idInput.input.placeholder = __('por ejemplo: service_type', 'step-cost-estimator');
         idInput.input.addEventListener('input', function () {
             updateConfig(function (config) {
                 config.steps[stepIndex].fields[fieldIndex].id = idInput.input.value;
@@ -310,7 +313,7 @@
         });
         fieldCard.appendChild(idInput.row);
 
-        var labelInput = createInput('Etiqueta', field.label || '');
+        var labelInput = createInput(__('Etiqueta', 'step-cost-estimator'), field.label || '');
         labelInput.input.addEventListener('input', function () {
             updateConfig(function (config) {
                 config.steps[stepIndex].fields[fieldIndex].label = labelInput.input.value;
@@ -318,7 +321,7 @@
         });
         fieldCard.appendChild(labelInput.row);
 
-        var typeRow = createInput('Tipo de campo', field.type || 'select');
+        var typeRow = createInput(__('Tipo de campo', 'step-cost-estimator'), field.type || 'select');
         var typeSelect = document.createElement('select');
         typeSelect.className = 'stce-admin-control';
         ['select', 'checkbox', 'number'].forEach(function (type) {
@@ -333,7 +336,7 @@
                 config.steps[stepIndex].fields[fieldIndex].type = typeSelect.value;
                 if (typeSelect.value === 'select' && !Array.isArray(config.steps[stepIndex].fields[fieldIndex].options)) {
                     config.steps[stepIndex].fields[fieldIndex].options = [
-                        { label: 'Opción 1', price: 0 },
+                        { label: __('Opción 1', 'step-cost-estimator'), price: 0 },
                     ];
                 }
                 if (typeSelect.value !== 'select') {
@@ -344,7 +347,7 @@
         typeRow.row.querySelector('input').replaceWith(typeSelect);
         fieldCard.appendChild(typeRow.row);
 
-        var priceRow = createInput('Precio', field.price !== undefined ? field.price : 0, 'number');
+        var priceRow = createInput(__('Precio', 'step-cost-estimator'), field.price !== undefined ? field.price : 0, 'number');
         priceRow.input.min = '0';
         priceRow.input.step = '0.01';
         priceRow.input.addEventListener('input', function () {
@@ -360,18 +363,18 @@
         if (field.type === 'select') {
             var optionsTitle = document.createElement('div');
             optionsTitle.className = 'stce-admin-subtitle';
-            optionsTitle.textContent = 'Opciones del select';
+            optionsTitle.textContent = __('Opciones del select', 'step-cost-estimator');
             optionsContainer.appendChild(optionsTitle);
 
             (field.options || []).forEach(function (option, optionIndex) {
                 optionsContainer.appendChild(buildOptionField(option, stepIndex, fieldIndex, optionIndex, updateConfig));
             });
 
-            var addOption = createButton('Agregar opción', 'stce-admin-add-button');
+            var addOption = createButton(__('Agregar opción', 'step-cost-estimator'), 'stce-admin-add-button');
             addOption.addEventListener('click', function () {
                 updateConfig(function (config) {
                     config.steps[stepIndex].fields[fieldIndex].options = config.steps[stepIndex].fields[fieldIndex].options || [];
-                    config.steps[stepIndex].fields[fieldIndex].options.push({ label: 'Nueva opción', price: 0 });
+                    config.steps[stepIndex].fields[fieldIndex].options.push({ label: __('Nueva opción', 'step-cost-estimator'), price: 0 });
                 });
             });
             optionsContainer.appendChild(addOption);
@@ -392,10 +395,10 @@
         stepHeader.className = 'stce-admin-card-header';
 
         var title = document.createElement('strong');
-        title.textContent = 'Paso ' + (stepIndex + 1);
+        title.textContent = sprintf(/* translators: %d: step number. */ __('Paso %d', 'step-cost-estimator'), stepIndex + 1);
         stepHeader.appendChild(title);
 
-        var removeStep = createButton('Eliminar paso', 'stce-admin-remove-button');
+        var removeStep = createButton(__('Eliminar paso', 'step-cost-estimator'), 'stce-admin-remove-button');
         removeStep.addEventListener('click', function () {
             updateConfig(function (config) {
                 config.steps.splice(stepIndex, 1);
@@ -404,7 +407,7 @@
         stepHeader.appendChild(removeStep);
         stepCard.appendChild(stepHeader);
 
-        var titleRow = createInput('Título del paso', step.title || '');
+        var titleRow = createInput(__('Título del paso', 'step-cost-estimator'), step.title || '');
         titleRow.input.addEventListener('input', function () {
             updateConfig(function (config) {
                 config.steps[stepIndex].title = titleRow.input.value;
@@ -418,15 +421,15 @@
             fieldsContainer.appendChild(buildField(field, stepIndex, fieldIndex, updateConfig));
         });
 
-        var addField = createButton('Agregar campo', 'stce-admin-add-button');
+        var addField = createButton(__('Agregar campo', 'step-cost-estimator'), 'stce-admin-add-button');
         addField.addEventListener('click', function () {
             updateConfig(function (config) {
                 config.steps[stepIndex].fields = config.steps[stepIndex].fields || [];
                 config.steps[stepIndex].fields.push({
                     id: 'new_field_' + (config.steps[stepIndex].fields.length + 1),
-                    label: 'Nuevo campo',
+                    label: __('Nuevo campo', 'step-cost-estimator'),
                     type: 'select',
-                    options: [{ label: 'Opción 1', price: 0 }],
+                    options: [{ label: __('Opción 1', 'step-cost-estimator'), price: 0 }],
                     price: 0,
                 });
             });
@@ -533,6 +536,7 @@
     function renderEditor(container, config, textarea) {
         var titleInput = container.querySelector('#stce-title');
         var descriptionInput = container.querySelector('#stce-description');
+        var currencyInput = container.querySelector('#stce-currency');
         var stepsContainer = container.querySelector('#stce-steps');
         var addStepButton = container.querySelector('#stce-add-step');
         var stylePreset = container.querySelector('#stce-style-preset');
@@ -600,6 +604,14 @@
 
         titleInput.value = config.title || '';
         descriptionInput.value = config.description || '';
+        if (currencyInput) {
+            currencyInput.value = config.currency || 'EUR';
+            currencyInput.addEventListener('change', function () {
+                updateConfigState(function (nextConfig) {
+                    nextConfig.currency = currencyInput.value;
+                });
+            });
+        }
 
         titleInput.addEventListener('input', function () {
             updateConfigState(function (nextConfig) {
@@ -642,13 +654,13 @@
             updateConfigState(function (nextConfig) {
                 nextConfig.steps = nextConfig.steps || [];
                 nextConfig.steps.push({
-                    title: 'Nuevo paso',
+                    title: __('Nuevo paso', 'step-cost-estimator'),
                     fields: [
                         {
                             id: 'new_field_1',
-                            label: 'Nuevo campo',
+                            label: __('Nuevo campo', 'step-cost-estimator'),
                             type: 'select',
-                            options: [{ label: 'Opción 1', price: 0 }],
+                            options: [{ label: __('Opción 1', 'step-cost-estimator'), price: 0 }],
                             price: 0,
                         },
                     ],
@@ -690,7 +702,7 @@
                 if (errors.length > 0) {
                     event.preventDefault();
                     renderValidationMessage(editor, errors);
-                    alert('Por favor corrige los errores del simulador antes de guardar.');
+                    alert(__('Por favor corrige los errores del simulador antes de guardar.', 'step-cost-estimator'));
                 }
             });
         }

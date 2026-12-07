@@ -70,12 +70,13 @@ class STCE_Admin {
         $sanitized = array(
             'title'       => isset( $config['title'] ) ? sanitize_text_field( $config['title'] ) : '',
             'description' => isset( $config['description'] ) ? sanitize_textarea_field( $config['description'] ) : '',
+            'currency'    => ( isset( $config['currency'] ) && array_key_exists( strtoupper( (string) $config['currency'] ), $this->currency_options() ) ) ? strtoupper( (string) $config['currency'] ) : 'EUR',
             'styles'      => array(
-                'title_font_family'    => isset( $styles_in['title_font_family'] ) ? sanitize_text_field( $styles_in['title_font_family'] ) : $defaults_styles['title_font_family'],
+                'title_font_family'    => $this->sanitize_font_family( $styles_in['title_font_family'] ?? '', $defaults_styles['title_font_family'] ),
                 'title_font_size'      => isset( $styles_in['title_font_size'] ) ? intval( $styles_in['title_font_size'] ) : $defaults_styles['title_font_size'],
                 'title_font_weight'    => in_array( (string) ( $styles_in['title_font_weight'] ?? '' ), $weight_allowed, true ) ? (string) $styles_in['title_font_weight'] : $defaults_styles['title_font_weight'],
                 'title_align'          => in_array( (string) ( $styles_in['title_align'] ?? '' ), $align_allowed, true ) ? (string) $styles_in['title_align'] : $defaults_styles['title_align'],
-                'body_font_family'     => isset( $styles_in['body_font_family'] ) ? sanitize_text_field( $styles_in['body_font_family'] ) : $defaults_styles['body_font_family'],
+                'body_font_family'     => $this->sanitize_font_family( $styles_in['body_font_family'] ?? '', $defaults_styles['body_font_family'] ),
                 'body_font_size'       => isset( $styles_in['body_font_size'] ) ? intval( $styles_in['body_font_size'] ) : $defaults_styles['body_font_size'],
                 'title_color'          => sanitize_hex_color( $styles_in['title_color'] ?? '' ) ?: $defaults_styles['title_color'],
                 'body_color'           => sanitize_hex_color( $styles_in['body_color'] ?? '' ) ?: $defaults_styles['body_color'],
@@ -206,6 +207,43 @@ class STCE_Admin {
         <?php
     }
 
+    /**
+     * Monedas disponibles (código ISO 4217 => nombre).
+     *
+     * @return array
+     */
+    private function currency_options() {
+        $currencies = array(
+            'EUR' => __( 'Euro (€)', 'step-cost-estimator' ),
+            'USD' => __( 'Dólar estadounidense ($)', 'step-cost-estimator' ),
+            'GBP' => __( 'Libra esterlina (£)', 'step-cost-estimator' ),
+            'MXN' => __( 'Peso mexicano ($)', 'step-cost-estimator' ),
+            'ARS' => __( 'Peso argentino ($)', 'step-cost-estimator' ),
+            'COP' => __( 'Peso colombiano ($)', 'step-cost-estimator' ),
+            'CLP' => __( 'Peso chileno ($)', 'step-cost-estimator' ),
+            'CHF' => __( 'Franco suizo (CHF)', 'step-cost-estimator' ),
+        );
+
+        /**
+         * Filtra las monedas que se pueden elegir en el simulador.
+         *
+         * @param array $currencies Código ISO 4217 => nombre.
+         */
+        return (array) apply_filters( 'stce_currency_options', $currencies );
+    }
+
+    /**
+     * Devuelve la fuente si está en la lista permitida; si no, la de por defecto.
+     *
+     * @param mixed  $value   Valor recibido.
+     * @param string $default Valor por defecto.
+     * @return string
+     */
+    private function sanitize_font_family( $value, $default ) {
+        $value = is_string( $value ) ? $value : '';
+        return array_key_exists( $value, $this->font_options() ) ? $value : $default;
+    }
+
     private function font_options() {
         return array(
             'Arial, sans-serif'          => 'Arial',
@@ -256,6 +294,14 @@ class STCE_Admin {
                     <div class="stce-admin-field-row">
                         <label for="stce-description"><?php esc_html_e( 'Descripción', 'step-cost-estimator' ); ?></label>
                         <textarea id="stce-description" class="stce-admin-control stce-admin-textarea"></textarea>
+                    </div>
+                    <div class="stce-admin-field-row">
+                        <label for="stce-currency"><?php esc_html_e( 'Moneda', 'step-cost-estimator' ); ?></label>
+                        <select id="stce-currency" class="stce-admin-control">
+                            <?php foreach ( $this->currency_options() as $code => $name ) : ?>
+                                <option value="<?php echo esc_attr( $code ); ?>"><?php echo esc_html( $name ); ?></option>
+                            <?php endforeach; ?>
+                        </select>
                     </div>
                 </div>
                 <div class="stce-admin-steps" id="stce-steps"></div>
@@ -447,10 +493,11 @@ class STCE_Admin {
         wp_enqueue_script(
             'stce-admin-script',
             STCE_URL . 'assets/js/stce-admin.js',
-            array( 'jquery', 'wp-color-picker' ),
+            array( 'jquery', 'wp-color-picker', 'wp-i18n' ),
             STCE_VERSION,
             true
         );
+        wp_set_script_translations( 'stce-admin-script', 'step-cost-estimator', STCE_DIR . 'languages' );
     }
 
     private function get_settings_config() {

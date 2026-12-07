@@ -4,7 +4,7 @@ Tags: calculator, cost estimator, quote, price calculator, form
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -65,6 +65,13 @@ The default is EUR with es-ES locale. Advanced users can override the formatter 
 4. Six built-in style presets.
 
 == Changelog ==
+
+= 1.2.0 =
+* Performance: the calculator CSS and JS load only on pages that use the shortcode.
+* Added a currency setting; prices use the site language format instead of a fixed es-ES / EUR.
+* All front-end and admin JavaScript strings are now translatable.
+* Security: font families are limited to the list offered in the editor.
+* Added uninstall.php to remove the plugin settings when it is deleted.
 
 = 1.1.0 =
 * Renamed the plugin.
