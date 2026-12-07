@@ -459,6 +459,19 @@
         });
     }
 
+    // Muestra en la vista previa el título y la descripción reales del simulador.
+    // Si están vacíos, deja los textos de ejemplo que trae la plantilla.
+    function syncPreviewTexts(previewBox, config) {
+        if (!previewBox) return;
+        [['.stce-preview-title', config.title], ['.stce-preview-text', config.description]].forEach(function (pair) {
+            var node = previewBox.querySelector(pair[0]);
+            if (!node) return;
+            if (node.dataset.stceDefault === undefined) node.dataset.stceDefault = node.textContent;
+            var text = typeof pair[1] === 'string' ? pair[1].trim() : '';
+            node.textContent = text || node.dataset.stceDefault;
+        });
+    }
+
     function applyPreviewStyles(previewBox, styles) {
         if (!previewBox) return;
 
@@ -490,6 +503,8 @@
             previewTitle.style.color = s.title_color;
             previewTitle.style.textAlign = s.title_align;
             previewTitle.style.display = 'block';
+            // Mismo interlineado que en la web: sin él, los títulos grandes de dos líneas se montaban.
+            previewTitle.style.lineHeight = '1.15';
         }
         if (previewText) {
             previewText.style.color = s.body_color;
@@ -676,6 +691,7 @@
                 stepsContainer.appendChild(buildStep(step, stepIndex, updateConfigState));
             });
             renderValidationMessage(container, validateConfig(config));
+            syncPreviewTexts(previewBox, config);
         }
 
         render();

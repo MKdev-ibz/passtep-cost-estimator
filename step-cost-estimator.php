@@ -3,7 +3,7 @@
  * Plugin Name:       Step Cost Estimator
  * Plugin URI:        https://desarrollowebdigital.com/plugins/step-cost-estimator/
  * Description:       Multi-step cost calculator. Configure steps, fields (dropdown, checkbox, number) with prices and complete style controls from the admin. Embed with the [step-cost-estimator] shortcode.
- * Version:           1.2.0
+ * Version:           1.2.1
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Desarrollo Web Digital
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'STCE_VERSION', '1.2.0' );
+define( 'STCE_VERSION', '1.2.1' );
 define( 'STCE_FILE', __FILE__ );
 define( 'STCE_DIR', plugin_dir_path( STCE_FILE ) );
 define( 'STCE_URL', plugin_dir_url( STCE_FILE ) );

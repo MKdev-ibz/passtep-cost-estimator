@@ -4,7 +4,7 @@ Tags: calculator, cost estimator, quote, price calculator, form
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -24,7 +24,7 @@ Step Cost Estimator lets you build interactive cost calculators for services or 
 * Custom accessible dropdown replacement for consistent styling across browsers, with full ARIA and keyboard support.
 * Automatic color-scheme detection based on field background luminance.
 * Client-side calculation. No data leaves the visitor's browser, no server calls, no external services.
-* Currency formatting with Intl.NumberFormat (EUR / es-ES by default).
+* Currency setting (euro, US dollar, pound sterling, Mexican, Argentine, Colombian and Chilean peso, Swiss franc). Prices are formatted with Intl.NumberFormat in the site language.
 
 Insert `[step-cost-estimator]` in any page, post or widget area.
 
@@ -55,7 +55,7 @@ All evergreen browsers (Chrome, Edge, Firefox, Safari). The plugin uses the CSS 
 
 = Can I customize the currency? =
 
-The default is EUR with es-ES locale. Advanced users can override the formatter via a filter (planned for a future release).
+Yes. Choose the currency in the Content tab of the editor; the euro is the default. Prices are formatted in the language of the site. Developers can add or remove currencies with the `stce_currency_options` filter (ISO 4217 code => name).
 
 == Screenshots ==
 
@@ -65,6 +65,11 @@ The default is EUR with es-ES locale. Advanced users can override the formatter 
 4. Six built-in style presets.
 
 == Changelog ==
+
+= 1.2.1 =
+* Fixed: in the style preview, large titles that wrap onto two lines no longer overlap.
+* The style preview shows the real title and description of the calculator instead of placeholder text.
+* Readme: currency information updated.
 
 = 1.2.0 =
 * Performance: the calculator CSS and JS load only on pages that use the shortcode.
