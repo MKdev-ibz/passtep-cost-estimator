@@ -1,0 +1,618 @@
+# Copyright (C) 2026 Desarrollo Web Digital
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-12T18:11:56+01:00\n"
+"Project-Id-Version: Step Cost Estimator 1.2.2\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/step-cost-estimator\n"
+"X-Domain: step-cost-estimator\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: step-cost-estimator.php:3
+#: admin/class-stce-admin.php:22
+#: admin/class-stce-admin.php:23
+#: admin/class-stce-admin.php:196
+msgid "Step Cost Estimator"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: step-cost-estimator.php:4
+msgid "https://desarrollowebdigital.com/plugins/step-cost-estimator/"
+msgstr ""
+
+#. Description of the plugin
+#: step-cost-estimator.php:5
+msgid "Multi-step cost calculator. Configure steps, fields (dropdown, checkbox, number) with prices and complete style controls from the admin. Embed with the [step-cost-estimator] shortcode."
+msgstr ""
+
+#. Author of the plugin
+#: step-cost-estimator.php:9
+msgid "Desarrollo Web Digital"
+msgstr ""
+
+#. Author URI of the plugin
+#: step-cost-estimator.php:10
+msgid "https://desarrollowebdigital.com/"
+msgstr ""
+
+#: admin/class-stce-admin.php:52
+msgid "The calculator settings are not valid. The last valid settings will be kept."
+msgstr ""
+
+#. translators: %d is the step number (fallback label when the user leaves the title empty).
+#. translators: %d: step number.
+#: admin/class-stce-admin.php:114
+#: assets/js/stce-admin.js:398
+#, js-format,php-format
+msgid "Step %d"
+msgstr ""
+
+#: admin/class-stce-admin.php:161
+#: assets/js/stce-admin.js:339
+#: assets/js/stce-admin.js:432
+#: assets/js/stce-admin.js:678
+msgid "Option 1"
+msgstr ""
+
+#: admin/class-stce-admin.php:197
+msgid "Set up the cost calculator and customize the options your visitors can choose."
+msgstr ""
+
+#: admin/class-stce-admin.php:203
+msgid "Shortcode quick start"
+msgstr ""
+
+#: admin/class-stce-admin.php:204
+msgid "Add this shortcode to any page or post:"
+msgstr ""
+
+#: admin/class-stce-admin.php:217
+msgid "Euro (€)"
+msgstr ""
+
+#: admin/class-stce-admin.php:218
+msgid "US dollar ($)"
+msgstr ""
+
+#: admin/class-stce-admin.php:219
+msgid "Pound sterling (£)"
+msgstr ""
+
+#: admin/class-stce-admin.php:220
+msgid "Mexican peso ($)"
+msgstr ""
+
+#: admin/class-stce-admin.php:221
+msgid "Argentine peso ($)"
+msgstr ""
+
+#: admin/class-stce-admin.php:222
+msgid "Colombian peso ($)"
+msgstr ""
+
+#: admin/class-stce-admin.php:223
+msgid "Chilean peso ($)"
+msgstr ""
+
+#: admin/class-stce-admin.php:224
+msgid "Swiss franc (CHF)"
+msgstr ""
+
+#: admin/class-stce-admin.php:284
+msgid "Content"
+msgstr ""
+
+#: admin/class-stce-admin.php:285
+msgid "Styles"
+msgstr ""
+
+#: admin/class-stce-admin.php:288
+msgid "Set up the options your visitors will see in each step of the calculator."
+msgstr ""
+
+#: admin/class-stce-admin.php:291
+msgid "Calculator title"
+msgstr ""
+
+#: admin/class-stce-admin.php:295
+msgid "Description"
+msgstr ""
+
+#: admin/class-stce-admin.php:299
+msgid "Currency"
+msgstr ""
+
+#: admin/class-stce-admin.php:308
+msgid "Add step"
+msgstr ""
+
+#: admin/class-stce-admin.php:313
+msgid "Customize the calculator styles to match your site."
+msgstr ""
+
+#: admin/class-stce-admin.php:316
+msgid "Presets"
+msgstr ""
+
+#: admin/class-stce-admin.php:318
+msgid "Choose a preset"
+msgstr ""
+
+#: admin/class-stce-admin.php:321
+msgid "— Choose one —"
+msgstr ""
+
+#: admin/class-stce-admin.php:322
+msgid "Default"
+msgstr ""
+
+#: admin/class-stce-admin.php:323
+msgid "Modern"
+msgstr ""
+
+#: admin/class-stce-admin.php:324
+msgid "Minimal"
+msgstr ""
+
+#: admin/class-stce-admin.php:325
+msgid "Corporate"
+msgstr ""
+
+#: admin/class-stce-admin.php:326
+msgid "Vibrant"
+msgstr ""
+
+#: admin/class-stce-admin.php:327
+msgid "Dark"
+msgstr ""
+
+#: admin/class-stce-admin.php:329
+msgid "Apply"
+msgstr ""
+
+#: admin/class-stce-admin.php:335
+msgid "Typography"
+msgstr ""
+
+#: admin/class-stce-admin.php:336
+msgid "Title font"
+msgstr ""
+
+#: admin/class-stce-admin.php:338
+msgid "Title size (px)"
+msgstr ""
+
+#: admin/class-stce-admin.php:342
+msgid "Title weight"
+msgstr ""
+
+#: admin/class-stce-admin.php:344
+msgid "Light (300)"
+msgstr ""
+
+#: admin/class-stce-admin.php:345
+msgid "Regular (400)"
+msgstr ""
+
+#: admin/class-stce-admin.php:346
+msgid "Medium (500)"
+msgstr ""
+
+#: admin/class-stce-admin.php:347
+msgid "Semibold (600)"
+msgstr ""
+
+#: admin/class-stce-admin.php:348
+msgid "Bold (700)"
+msgstr ""
+
+#: admin/class-stce-admin.php:349
+msgid "Extra bold (800)"
+msgstr ""
+
+#: admin/class-stce-admin.php:353
+msgid "Title alignment"
+msgstr ""
+
+#: admin/class-stce-admin.php:355
+msgid "Left"
+msgstr ""
+
+#: admin/class-stce-admin.php:356
+msgid "Center"
+msgstr ""
+
+#: admin/class-stce-admin.php:357
+msgid "Right"
+msgstr ""
+
+#: admin/class-stce-admin.php:360
+msgid "Text font"
+msgstr ""
+
+#: admin/class-stce-admin.php:362
+msgid "Text size (px)"
+msgstr ""
+
+#: admin/class-stce-admin.php:368
+msgid "Colors"
+msgstr ""
+
+#: admin/class-stce-admin.php:371
+msgid "Title color"
+msgstr ""
+
+#: admin/class-stce-admin.php:372
+msgid "Text color"
+msgstr ""
+
+#: admin/class-stce-admin.php:373
+msgid "Primary color"
+msgstr ""
+
+#: admin/class-stce-admin.php:374
+msgid "Accent color"
+msgstr ""
+
+#: admin/class-stce-admin.php:375
+msgid "Background color"
+msgstr ""
+
+#: admin/class-stce-admin.php:386
+msgid "Buttons"
+msgstr ""
+
+#: admin/class-stce-admin.php:389
+msgid "Button color"
+msgstr ""
+
+#: admin/class-stce-admin.php:390
+msgid "Button text color"
+msgstr ""
+
+#: admin/class-stce-admin.php:391
+msgid "Button hover color"
+msgstr ""
+
+#: admin/class-stce-admin.php:400
+msgid "Button radius (px)"
+msgstr ""
+
+#: admin/class-stce-admin.php:406
+msgid "Container"
+msgstr ""
+
+#: admin/class-stce-admin.php:408
+msgid "Container radius (px)"
+msgstr ""
+
+#: admin/class-stce-admin.php:412
+msgid "Padding (px)"
+msgstr ""
+
+#: admin/class-stce-admin.php:416
+msgid "Max width (px)"
+msgstr ""
+
+#: admin/class-stce-admin.php:420
+msgid "Shadow"
+msgstr ""
+
+#: admin/class-stce-admin.php:422
+msgid "No shadow"
+msgstr ""
+
+#: admin/class-stce-admin.php:423
+msgid "Soft"
+msgstr ""
+
+#: admin/class-stce-admin.php:424
+msgid "Medium"
+msgstr ""
+
+#: admin/class-stce-admin.php:425
+msgid "Strong"
+msgstr ""
+
+#: admin/class-stce-admin.php:429
+msgid "Border color"
+msgstr ""
+
+#: admin/class-stce-admin.php:433
+msgid "Border width (px)"
+msgstr ""
+
+#: admin/class-stce-admin.php:437
+msgid "Border style"
+msgstr ""
+
+#: admin/class-stce-admin.php:439
+msgid "Solid"
+msgstr ""
+
+#: admin/class-stce-admin.php:440
+msgid "Dashed"
+msgstr ""
+
+#: admin/class-stce-admin.php:441
+msgid "Dotted"
+msgstr ""
+
+#: admin/class-stce-admin.php:442
+msgid "No border"
+msgstr ""
+
+#: admin/class-stce-admin.php:448
+msgid "Form fields"
+msgstr ""
+
+#: admin/class-stce-admin.php:450
+msgid "Field background color"
+msgstr ""
+
+#: admin/class-stce-admin.php:454
+msgid "Field text color"
+msgstr ""
+
+#: admin/class-stce-admin.php:458
+msgid "Field border color"
+msgstr ""
+
+#: admin/class-stce-admin.php:462
+msgid "Field radius (px)"
+msgstr ""
+
+#: admin/class-stce-admin.php:469
+msgid "Preview"
+msgstr ""
+
+#: admin/class-stce-admin.php:471
+#: admin/class-stce-admin.php:550
+#: public/class-stce-public.php:69
+#: public/class-stce-public.php:203
+msgid "Cost estimator"
+msgstr ""
+
+#: admin/class-stce-admin.php:472
+msgid "Preview with the selected styles."
+msgstr ""
+
+#: admin/class-stce-admin.php:473
+msgid "Select an option"
+msgstr ""
+
+#: admin/class-stce-admin.php:475
+msgid "Calculate"
+msgstr ""
+
+#: admin/class-stce-admin.php:482
+msgid "Use the controls to edit the calculator visually. The hidden JSON is updated automatically before saving."
+msgstr ""
+
+#: admin/class-stce-admin.php:551
+#: public/class-stce-public.php:204
+msgid "Choose the options you need and get an instant estimate."
+msgstr ""
+
+#: admin/class-stce-admin.php:555
+#: public/class-stce-public.php:208
+msgid "Project type"
+msgstr ""
+
+#: admin/class-stce-admin.php:559
+#: public/class-stce-public.php:212
+msgid "Service type"
+msgstr ""
+
+#: admin/class-stce-admin.php:562
+#: public/class-stce-public.php:215
+msgid "Corporate blog"
+msgstr ""
+
+#: admin/class-stce-admin.php:563
+#: public/class-stce-public.php:216
+msgid "Landing page"
+msgstr ""
+
+#: admin/class-stce-admin.php:564
+#: public/class-stce-public.php:217
+msgid "Online store"
+msgstr ""
+
+#: admin/class-stce-admin.php:569
+#: public/class-stce-public.php:222
+msgid "Number of pages"
+msgstr ""
+
+#: admin/class-stce-admin.php:572
+#: public/class-stce-public.php:225
+msgid "1-3 pages"
+msgstr ""
+
+#: admin/class-stce-admin.php:573
+#: public/class-stce-public.php:226
+msgid "4-7 pages"
+msgstr ""
+
+#: admin/class-stce-admin.php:574
+#: public/class-stce-public.php:227
+msgid "8+ pages"
+msgstr ""
+
+#: admin/class-stce-admin.php:580
+#: public/class-stce-public.php:233
+msgid "Extras"
+msgstr ""
+
+#: admin/class-stce-admin.php:584
+#: public/class-stce-public.php:237
+msgid "SEO optimization"
+msgstr ""
+
+#: admin/class-stce-admin.php:590
+#: public/class-stce-public.php:243
+msgid "Monthly support"
+msgstr ""
+
+#: public/class-stce-public.php:54
+msgid "The calculator settings are not valid."
+msgstr ""
+
+#: public/class-stce-public.php:55
+msgid "Previous"
+msgstr ""
+
+#: public/class-stce-public.php:56
+msgid "Next"
+msgstr ""
+
+#: public/class-stce-public.php:57
+msgid "Finish"
+msgstr ""
+
+#. translators: 1: current step, 2: total steps.
+#: public/class-stce-public.php:59
+#, php-format
+msgid "Step %1$d of %2$d"
+msgstr ""
+
+#: public/class-stce-public.php:60
+msgid "Total calculated from your selections."
+msgstr ""
+
+#: public/class-stce-public.php:70
+msgid "Choose your services and get an instant estimate."
+msgstr ""
+
+#: public/class-stce-public.php:89
+msgid "Estimated total:"
+msgstr ""
+
+#: assets/js/stce-admin.js:8
+msgid "Dropdown"
+msgstr ""
+
+#: assets/js/stce-admin.js:9
+msgid "Checkbox"
+msgstr ""
+
+#: assets/js/stce-admin.js:10
+msgid "Number"
+msgstr ""
+
+#: assets/js/stce-admin.js:161
+msgid "The title cannot be empty."
+msgstr ""
+
+#. translators: %d: step number.
+#: assets/js/stce-admin.js:166
+#, js-format
+msgid "Step %d must have a title."
+msgstr ""
+
+#. translators: 1: field number, 2: step number.
+#: assets/js/stce-admin.js:171
+#, js-format
+msgid "Field %1$d in step %2$d must have a key."
+msgstr ""
+
+#. translators: %s: field key.
+#: assets/js/stce-admin.js:175
+#, js-format
+msgid "The key \"%s\" is used more than once. Use unique keys."
+msgstr ""
+
+#. translators: %s: field key.
+#: assets/js/stce-admin.js:180
+#, js-format
+msgid "The field \"%s\" must have a label."
+msgstr ""
+
+#. translators: %s: field key.
+#: assets/js/stce-admin.js:184
+#, js-format
+msgid "The field \"%s\" must have at least one option."
+msgstr ""
+
+#: assets/js/stce-admin.js:253
+msgid "Option label"
+msgstr ""
+
+#: assets/js/stce-admin.js:265
+#: assets/js/stce-admin.js:350
+msgid "Price"
+msgstr ""
+
+#: assets/js/stce-admin.js:273
+msgid "Remove option"
+msgstr ""
+
+#. translators: %d: field number.
+#: assets/js/stce-admin.js:295
+#, js-format
+msgid "Field %d"
+msgstr ""
+
+#: assets/js/stce-admin.js:298
+msgid "Remove field"
+msgstr ""
+
+#: assets/js/stce-admin.js:307
+msgid "Field key"
+msgstr ""
+
+#: assets/js/stce-admin.js:308
+msgid "e.g. service_type"
+msgstr ""
+
+#: assets/js/stce-admin.js:316
+msgid "Label"
+msgstr ""
+
+#: assets/js/stce-admin.js:324
+msgid "Field type"
+msgstr ""
+
+#: assets/js/stce-admin.js:366
+msgid "Dropdown options"
+msgstr ""
+
+#: assets/js/stce-admin.js:373
+msgid "Add option"
+msgstr ""
+
+#: assets/js/stce-admin.js:377
+msgid "New option"
+msgstr ""
+
+#: assets/js/stce-admin.js:401
+msgid "Remove step"
+msgstr ""
+
+#: assets/js/stce-admin.js:410
+msgid "Step title"
+msgstr ""
+
+#: assets/js/stce-admin.js:424
+msgid "Add field"
+msgstr ""
+
+#: assets/js/stce-admin.js:430
+#: assets/js/stce-admin.js:676
+msgid "New field"
+msgstr ""
+
+#: assets/js/stce-admin.js:672
+msgid "New step"
+msgstr ""
+
+#: assets/js/stce-admin.js:721
+msgid "Please fix the calculator errors before saving."
+msgstr ""

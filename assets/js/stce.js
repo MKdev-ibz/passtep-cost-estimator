@@ -206,7 +206,7 @@
     function renderCalculator(container, config) {
         if (!config || !config.steps) {
             var invalid = document.createElement('p');
-            invalid.textContent = t('invalidConfig', 'La configuración del simulador no es válida.');
+            invalid.textContent = t('invalidConfig', 'The calculator settings are not valid.');
             container.innerHTML = '';
             container.appendChild(invalid);
             return;
@@ -249,12 +249,12 @@
         var backButton = document.createElement('button');
         backButton.type = 'button';
         backButton.className = 'stce-step-button';
-        backButton.textContent = t('previous', 'Anterior');
+        backButton.textContent = t('previous', 'Previous');
 
         var nextButton = document.createElement('button');
         nextButton.type = 'button';
         nextButton.className = 'stce-step-button button-primary';
-        nextButton.textContent = t('next', 'Siguiente');
+        nextButton.textContent = t('next', 'Next');
 
         actionBar.appendChild(backButton);
         actionBar.appendChild(nextButton);
@@ -274,9 +274,9 @@
             steps.forEach(function (stepElement, index) {
                 stepElement.style.display = index === currentStep ? 'block' : 'none';
             });
-            stepProgress.textContent = t('stepOf', 'Paso %1$d de %2$d').replace('%1$d', currentStep + 1).replace('%2$d', steps.length);
+            stepProgress.textContent = t('stepOf', 'Step %1$d of %2$d').replace('%1$d', currentStep + 1).replace('%2$d', steps.length);
             backButton.disabled = currentStep === 0;
-            nextButton.textContent = currentStep === steps.length - 1 ? t('finish', 'Finalizar') : t('next', 'Siguiente');
+            nextButton.textContent = currentStep === steps.length - 1 ? t('finish', 'Finish') : t('next', 'Next');
             renderTotalVisibility();
         }
 
@@ -284,7 +284,7 @@
             if (showFinalTotal) {
                 totalBox.style.display = 'block';
                 totalElement.textContent = formatCurrency(currentTotal);
-                resultsElement.textContent = t('totalNote', 'Total calculado en función de tus selecciones.');
+                resultsElement.textContent = t('totalNote', 'Total calculated from your selections.');
             } else {
                 totalBox.style.display = 'none';
                 totalElement.textContent = '0';

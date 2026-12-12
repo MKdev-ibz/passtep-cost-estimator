@@ -49,7 +49,7 @@ class STCE_Admin {
             add_settings_error(
                 self::OPTION_KEY,
                 'stce_invalid_json',
-                __( 'La configuración del simulador no es válida. Se conservará la última configuración válida.', 'step-cost-estimator' ),
+                __( 'The calculator settings are not valid. The last valid settings will be kept.', 'step-cost-estimator' ),
                 'error'
             );
             $output['calculator_json'] = $this->options['calculator_json'];
@@ -111,7 +111,7 @@ class STCE_Admin {
                 }
 
                 /* translators: %d is the step number (fallback label when the user leaves the title empty). */
-                $step_title = isset( $step['title'] ) ? sanitize_text_field( $step['title'] ) : sprintf( __( 'Paso %d', 'step-cost-estimator' ), $step_index + 1 );
+                $step_title = isset( $step['title'] ) ? sanitize_text_field( $step['title'] ) : sprintf( __( 'Step %d', 'step-cost-estimator' ), $step_index + 1 );
                 $step_fields = array();
 
                 if ( isset( $step['fields'] ) && is_array( $step['fields'] ) ) {
@@ -158,7 +158,7 @@ class STCE_Admin {
 
                             if ( empty( $field_data['options'] ) ) {
                                 $field_data['options'][] = array(
-                                    'label' => __( 'Opción 1', 'step-cost-estimator' ),
+                                    'label' => __( 'Option 1', 'step-cost-estimator' ),
                                     'price' => 0,
                                 );
                             }
@@ -194,14 +194,14 @@ class STCE_Admin {
         ?>
         <div class="wrap stce-admin">
             <h1><?php esc_html_e( 'Step Cost Estimator', 'step-cost-estimator' ); ?></h1>
-            <p><?php esc_html_e( 'Configura el simulador de costos y personaliza los elementos que los usuarios podrán seleccionar.', 'step-cost-estimator' ); ?></p>
+            <p><?php esc_html_e( 'Set up the cost calculator and customize the options your visitors can choose.', 'step-cost-estimator' ); ?></p>
             <form method="post" action="options.php">
                 <?php settings_fields( 'stce_options' ); ?>
                 <?php $this->render_json_field(); ?>
                 <?php submit_button(); ?>
             </form>
-            <h2><?php esc_html_e( 'Uso rápido del shortcode', 'step-cost-estimator' ); ?></h2>
-            <p><?php esc_html_e( 'Agrega el siguiente shortcode en cualquier página o entrada:', 'step-cost-estimator' ); ?></p>
+            <h2><?php esc_html_e( 'Shortcode quick start', 'step-cost-estimator' ); ?></h2>
+            <p><?php esc_html_e( 'Add this shortcode to any page or post:', 'step-cost-estimator' ); ?></p>
             <pre><code>[step-cost-estimator]</code></pre>
         </div>
         <?php
@@ -215,13 +215,13 @@ class STCE_Admin {
     private function currency_options() {
         $currencies = array(
             'EUR' => __( 'Euro (€)', 'step-cost-estimator' ),
-            'USD' => __( 'Dólar estadounidense ($)', 'step-cost-estimator' ),
-            'GBP' => __( 'Libra esterlina (£)', 'step-cost-estimator' ),
-            'MXN' => __( 'Peso mexicano ($)', 'step-cost-estimator' ),
-            'ARS' => __( 'Peso argentino ($)', 'step-cost-estimator' ),
-            'COP' => __( 'Peso colombiano ($)', 'step-cost-estimator' ),
-            'CLP' => __( 'Peso chileno ($)', 'step-cost-estimator' ),
-            'CHF' => __( 'Franco suizo (CHF)', 'step-cost-estimator' ),
+            'USD' => __( 'US dollar ($)', 'step-cost-estimator' ),
+            'GBP' => __( 'Pound sterling (£)', 'step-cost-estimator' ),
+            'MXN' => __( 'Mexican peso ($)', 'step-cost-estimator' ),
+            'ARS' => __( 'Argentine peso ($)', 'step-cost-estimator' ),
+            'COP' => __( 'Colombian peso ($)', 'step-cost-estimator' ),
+            'CLP' => __( 'Chilean peso ($)', 'step-cost-estimator' ),
+            'CHF' => __( 'Swiss franc (CHF)', 'step-cost-estimator' ),
         );
 
         /**
@@ -281,22 +281,22 @@ class STCE_Admin {
         ?>
         <div id="stce-config-editor" class="stce-admin-editor">
             <h2 class="nav-tab-wrapper">
-                <a href="#" class="nav-tab stce-admin-tab stce-admin-tab-active" data-panel="content"><?php esc_html_e( 'Contenido', 'step-cost-estimator' ); ?></a>
-                <a href="#" class="nav-tab stce-admin-tab" data-panel="appearance"><?php esc_html_e( 'Estilos', 'step-cost-estimator' ); ?></a>
+                <a href="#" class="nav-tab stce-admin-tab stce-admin-tab-active" data-panel="content"><?php esc_html_e( 'Content', 'step-cost-estimator' ); ?></a>
+                <a href="#" class="nav-tab stce-admin-tab" data-panel="appearance"><?php esc_html_e( 'Styles', 'step-cost-estimator' ); ?></a>
             </h2>
             <div class="stce-admin-panel stce-admin-panel-active" data-panel="content">
-                <p><?php esc_html_e( 'Configura las opciones que mostrarán los usuarios en cada paso del simulador.', 'step-cost-estimator' ); ?></p>
+                <p><?php esc_html_e( 'Set up the options your visitors will see in each step of the calculator.', 'step-cost-estimator' ); ?></p>
                 <div class="stce-admin-header">
                     <div class="stce-admin-field-row">
-                        <label for="stce-title"><?php esc_html_e( 'Título del simulador', 'step-cost-estimator' ); ?></label>
+                        <label for="stce-title"><?php esc_html_e( 'Calculator title', 'step-cost-estimator' ); ?></label>
                         <input type="text" id="stce-title" class="stce-admin-control" />
                     </div>
                     <div class="stce-admin-field-row">
-                        <label for="stce-description"><?php esc_html_e( 'Descripción', 'step-cost-estimator' ); ?></label>
+                        <label for="stce-description"><?php esc_html_e( 'Description', 'step-cost-estimator' ); ?></label>
                         <textarea id="stce-description" class="stce-admin-control stce-admin-textarea"></textarea>
                     </div>
                     <div class="stce-admin-field-row">
-                        <label for="stce-currency"><?php esc_html_e( 'Moneda', 'step-cost-estimator' ); ?></label>
+                        <label for="stce-currency"><?php esc_html_e( 'Currency', 'step-cost-estimator' ); ?></label>
                         <select id="stce-currency" class="stce-admin-control">
                             <?php foreach ( $this->currency_options() as $code => $name ) : ?>
                                 <option value="<?php echo esc_attr( $code ); ?>"><?php echo esc_html( $name ); ?></option>
@@ -305,74 +305,74 @@ class STCE_Admin {
                     </div>
                 </div>
                 <div class="stce-admin-steps" id="stce-steps"></div>
-                <button type="button" class="button button-primary" id="stce-add-step"><?php esc_html_e( 'Agregar paso', 'step-cost-estimator' ); ?></button>
+                <button type="button" class="button button-primary" id="stce-add-step"><?php esc_html_e( 'Add step', 'step-cost-estimator' ); ?></button>
             </div>
             <div class="stce-admin-panel" data-panel="appearance">
                 <div class="stce-admin-appearance-grid">
                     <div class="stce-admin-appearance-main">
-                        <p><?php esc_html_e( 'Personaliza los estilos del simulador para que encaje con tu web.', 'step-cost-estimator' ); ?></p>
+                        <p><?php esc_html_e( 'Customize the calculator styles to match your site.', 'step-cost-estimator' ); ?></p>
 
                         <div class="stce-admin-card">
                             <h3><?php esc_html_e( 'Presets', 'step-cost-estimator' ); ?></h3>
                             <div class="stce-admin-field-row">
-                                <label for="stce-style-preset"><?php esc_html_e( 'Elegir preset', 'step-cost-estimator' ); ?></label>
+                                <label for="stce-style-preset"><?php esc_html_e( 'Choose a preset', 'step-cost-estimator' ); ?></label>
                                 <div class="stce-admin-inline">
                                     <select id="stce-style-preset" class="stce-admin-control">
-                                        <option value=""><?php esc_html_e( '— Elige uno —', 'step-cost-estimator' ); ?></option>
-                                        <option value="default"><?php esc_html_e( 'Predeterminado', 'step-cost-estimator' ); ?></option>
-                                        <option value="modern"><?php esc_html_e( 'Moderno', 'step-cost-estimator' ); ?></option>
+                                        <option value=""><?php esc_html_e( '— Choose one —', 'step-cost-estimator' ); ?></option>
+                                        <option value="default"><?php esc_html_e( 'Default', 'step-cost-estimator' ); ?></option>
+                                        <option value="modern"><?php esc_html_e( 'Modern', 'step-cost-estimator' ); ?></option>
                                         <option value="minimal"><?php esc_html_e( 'Minimal', 'step-cost-estimator' ); ?></option>
-                                        <option value="corporate"><?php esc_html_e( 'Corporativo', 'step-cost-estimator' ); ?></option>
-                                        <option value="vibrant"><?php esc_html_e( 'Vibrante', 'step-cost-estimator' ); ?></option>
-                                        <option value="dark"><?php esc_html_e( 'Oscuro', 'step-cost-estimator' ); ?></option>
+                                        <option value="corporate"><?php esc_html_e( 'Corporate', 'step-cost-estimator' ); ?></option>
+                                        <option value="vibrant"><?php esc_html_e( 'Vibrant', 'step-cost-estimator' ); ?></option>
+                                        <option value="dark"><?php esc_html_e( 'Dark', 'step-cost-estimator' ); ?></option>
                                     </select>
-                                    <button type="button" class="button" id="stce-apply-preset"><?php esc_html_e( 'Aplicar', 'step-cost-estimator' ); ?></button>
+                                    <button type="button" class="button" id="stce-apply-preset"><?php esc_html_e( 'Apply', 'step-cost-estimator' ); ?></button>
                                 </div>
                             </div>
                         </div>
 
                         <div class="stce-admin-card">
-                            <h3><?php esc_html_e( 'Tipografías', 'step-cost-estimator' ); ?></h3>
-                            <?php $this->render_font_select( 'stce-title-font-family', __( 'Fuente del título', 'step-cost-estimator' ), $styles['title_font_family'] ); ?>
+                            <h3><?php esc_html_e( 'Typography', 'step-cost-estimator' ); ?></h3>
+                            <?php $this->render_font_select( 'stce-title-font-family', __( 'Title font', 'step-cost-estimator' ), $styles['title_font_family'] ); ?>
                             <div class="stce-admin-field-row">
-                                <label for="stce-title-font-size"><?php esc_html_e( 'Tamaño del título (px)', 'step-cost-estimator' ); ?></label>
+                                <label for="stce-title-font-size"><?php esc_html_e( 'Title size (px)', 'step-cost-estimator' ); ?></label>
                                 <input type="number" id="stce-title-font-size" class="stce-admin-control" min="14" max="60" step="1" />
                             </div>
                             <div class="stce-admin-field-row">
-                                <label for="stce-title-font-weight"><?php esc_html_e( 'Grosor del título', 'step-cost-estimator' ); ?></label>
+                                <label for="stce-title-font-weight"><?php esc_html_e( 'Title weight', 'step-cost-estimator' ); ?></label>
                                 <select id="stce-title-font-weight" class="stce-admin-control">
-                                    <option value="300"><?php esc_html_e( 'Ligero (300)', 'step-cost-estimator' ); ?></option>
+                                    <option value="300"><?php esc_html_e( 'Light (300)', 'step-cost-estimator' ); ?></option>
                                     <option value="400"><?php esc_html_e( 'Regular (400)', 'step-cost-estimator' ); ?></option>
-                                    <option value="500"><?php esc_html_e( 'Medio (500)', 'step-cost-estimator' ); ?></option>
+                                    <option value="500"><?php esc_html_e( 'Medium (500)', 'step-cost-estimator' ); ?></option>
                                     <option value="600"><?php esc_html_e( 'Semibold (600)', 'step-cost-estimator' ); ?></option>
-                                    <option value="700"><?php esc_html_e( 'Negrita (700)', 'step-cost-estimator' ); ?></option>
-                                    <option value="800"><?php esc_html_e( 'Extra negrita (800)', 'step-cost-estimator' ); ?></option>
+                                    <option value="700"><?php esc_html_e( 'Bold (700)', 'step-cost-estimator' ); ?></option>
+                                    <option value="800"><?php esc_html_e( 'Extra bold (800)', 'step-cost-estimator' ); ?></option>
                                 </select>
                             </div>
                             <div class="stce-admin-field-row">
-                                <label for="stce-title-align"><?php esc_html_e( 'Alineación del título', 'step-cost-estimator' ); ?></label>
+                                <label for="stce-title-align"><?php esc_html_e( 'Title alignment', 'step-cost-estimator' ); ?></label>
                                 <select id="stce-title-align" class="stce-admin-control">
-                                    <option value="left"><?php esc_html_e( 'Izquierda', 'step-cost-estimator' ); ?></option>
-                                    <option value="center"><?php esc_html_e( 'Centro', 'step-cost-estimator' ); ?></option>
-                                    <option value="right"><?php esc_html_e( 'Derecha', 'step-cost-estimator' ); ?></option>
+                                    <option value="left"><?php esc_html_e( 'Left', 'step-cost-estimator' ); ?></option>
+                                    <option value="center"><?php esc_html_e( 'Center', 'step-cost-estimator' ); ?></option>
+                                    <option value="right"><?php esc_html_e( 'Right', 'step-cost-estimator' ); ?></option>
                                 </select>
                             </div>
-                            <?php $this->render_font_select( 'stce-font-family', __( 'Fuente del texto', 'step-cost-estimator' ), $styles['body_font_family'] ); ?>
+                            <?php $this->render_font_select( 'stce-font-family', __( 'Text font', 'step-cost-estimator' ), $styles['body_font_family'] ); ?>
                             <div class="stce-admin-field-row">
-                                <label for="stce-font-size"><?php esc_html_e( 'Tamaño del texto (px)', 'step-cost-estimator' ); ?></label>
+                                <label for="stce-font-size"><?php esc_html_e( 'Text size (px)', 'step-cost-estimator' ); ?></label>
                                 <input type="number" id="stce-font-size" class="stce-admin-control" min="12" max="24" step="1" />
                             </div>
                         </div>
 
                         <div class="stce-admin-card">
-                            <h3><?php esc_html_e( 'Colores', 'step-cost-estimator' ); ?></h3>
+                            <h3><?php esc_html_e( 'Colors', 'step-cost-estimator' ); ?></h3>
                             <?php
                             $color_fields = array(
-                                'stce-title-color'            => array( 'label' => __( 'Color del título', 'step-cost-estimator' ), 'value' => $styles['title_color'] ),
-                                'stce-body-color'             => array( 'label' => __( 'Color del texto', 'step-cost-estimator' ), 'value' => $styles['body_color'] ),
-                                'stce-primary-color'          => array( 'label' => __( 'Color principal', 'step-cost-estimator' ), 'value' => $styles['primary_color'] ),
-                                'stce-accent-color'           => array( 'label' => __( 'Color de acento', 'step-cost-estimator' ), 'value' => $styles['accent_color'] ),
-                                'stce-background-color'       => array( 'label' => __( 'Color de fondo', 'step-cost-estimator' ), 'value' => $styles['background_color'] ),
+                                'stce-title-color'            => array( 'label' => __( 'Title color', 'step-cost-estimator' ), 'value' => $styles['title_color'] ),
+                                'stce-body-color'             => array( 'label' => __( 'Text color', 'step-cost-estimator' ), 'value' => $styles['body_color'] ),
+                                'stce-primary-color'          => array( 'label' => __( 'Primary color', 'step-cost-estimator' ), 'value' => $styles['primary_color'] ),
+                                'stce-accent-color'           => array( 'label' => __( 'Accent color', 'step-cost-estimator' ), 'value' => $styles['accent_color'] ),
+                                'stce-background-color'       => array( 'label' => __( 'Background color', 'step-cost-estimator' ), 'value' => $styles['background_color'] ),
                             );
                             foreach ( $color_fields as $id => $data ) : ?>
                                 <div class="stce-admin-field-row">
@@ -383,12 +383,12 @@ class STCE_Admin {
                         </div>
 
                         <div class="stce-admin-card">
-                            <h3><?php esc_html_e( 'Botones', 'step-cost-estimator' ); ?></h3>
+                            <h3><?php esc_html_e( 'Buttons', 'step-cost-estimator' ); ?></h3>
                             <?php
                             $button_color_fields = array(
-                                'stce-button-color'       => array( 'label' => __( 'Color del botón', 'step-cost-estimator' ), 'value' => $styles['button_color'] ),
-                                'stce-button-text-color'  => array( 'label' => __( 'Color del texto del botón', 'step-cost-estimator' ), 'value' => $styles['button_text_color'] ),
-                                'stce-button-hover-color' => array( 'label' => __( 'Color del botón al pasar el ratón', 'step-cost-estimator' ), 'value' => $styles['button_hover_color'] ),
+                                'stce-button-color'       => array( 'label' => __( 'Button color', 'step-cost-estimator' ), 'value' => $styles['button_color'] ),
+                                'stce-button-text-color'  => array( 'label' => __( 'Button text color', 'step-cost-estimator' ), 'value' => $styles['button_text_color'] ),
+                                'stce-button-hover-color' => array( 'label' => __( 'Button hover color', 'step-cost-estimator' ), 'value' => $styles['button_hover_color'] ),
                             );
                             foreach ( $button_color_fields as $id => $data ) : ?>
                                 <div class="stce-admin-field-row">
@@ -397,89 +397,89 @@ class STCE_Admin {
                                 </div>
                             <?php endforeach; ?>
                             <div class="stce-admin-field-row">
-                                <label for="stce-button-radius"><?php esc_html_e( 'Redondeo del botón (px)', 'step-cost-estimator' ); ?></label>
+                                <label for="stce-button-radius"><?php esc_html_e( 'Button radius (px)', 'step-cost-estimator' ); ?></label>
                                 <input type="number" id="stce-button-radius" class="stce-admin-control" min="0" max="40" step="1" />
                             </div>
                         </div>
 
                         <div class="stce-admin-card">
-                            <h3><?php esc_html_e( 'Contenedor', 'step-cost-estimator' ); ?></h3>
+                            <h3><?php esc_html_e( 'Container', 'step-cost-estimator' ); ?></h3>
                             <div class="stce-admin-field-row">
-                                <label for="stce-container-radius"><?php esc_html_e( 'Redondeo del contenedor (px)', 'step-cost-estimator' ); ?></label>
+                                <label for="stce-container-radius"><?php esc_html_e( 'Container radius (px)', 'step-cost-estimator' ); ?></label>
                                 <input type="number" id="stce-container-radius" class="stce-admin-control" min="0" max="40" step="1" />
                             </div>
                             <div class="stce-admin-field-row">
-                                <label for="stce-container-padding"><?php esc_html_e( 'Espaciado interior (px)', 'step-cost-estimator' ); ?></label>
+                                <label for="stce-container-padding"><?php esc_html_e( 'Padding (px)', 'step-cost-estimator' ); ?></label>
                                 <input type="number" id="stce-container-padding" class="stce-admin-control" min="0" max="80" step="1" />
                             </div>
                             <div class="stce-admin-field-row">
-                                <label for="stce-container-max-width"><?php esc_html_e( 'Ancho máximo (px)', 'step-cost-estimator' ); ?></label>
+                                <label for="stce-container-max-width"><?php esc_html_e( 'Max width (px)', 'step-cost-estimator' ); ?></label>
                                 <input type="number" id="stce-container-max-width" class="stce-admin-control" min="320" max="1400" step="10" />
                             </div>
                             <div class="stce-admin-field-row">
-                                <label for="stce-container-shadow"><?php esc_html_e( 'Sombra', 'step-cost-estimator' ); ?></label>
+                                <label for="stce-container-shadow"><?php esc_html_e( 'Shadow', 'step-cost-estimator' ); ?></label>
                                 <select id="stce-container-shadow" class="stce-admin-control">
-                                    <option value="none"><?php esc_html_e( 'Sin sombra', 'step-cost-estimator' ); ?></option>
-                                    <option value="soft"><?php esc_html_e( 'Suave', 'step-cost-estimator' ); ?></option>
-                                    <option value="medium"><?php esc_html_e( 'Media', 'step-cost-estimator' ); ?></option>
-                                    <option value="strong"><?php esc_html_e( 'Marcada', 'step-cost-estimator' ); ?></option>
+                                    <option value="none"><?php esc_html_e( 'No shadow', 'step-cost-estimator' ); ?></option>
+                                    <option value="soft"><?php esc_html_e( 'Soft', 'step-cost-estimator' ); ?></option>
+                                    <option value="medium"><?php esc_html_e( 'Medium', 'step-cost-estimator' ); ?></option>
+                                    <option value="strong"><?php esc_html_e( 'Strong', 'step-cost-estimator' ); ?></option>
                                 </select>
                             </div>
                             <div class="stce-admin-field-row">
-                                <label for="stce-container-border-color"><?php esc_html_e( 'Color del borde', 'step-cost-estimator' ); ?></label>
+                                <label for="stce-container-border-color"><?php esc_html_e( 'Border color', 'step-cost-estimator' ); ?></label>
                                 <input type="text" id="stce-container-border-color" class="stce-color-field" value="<?php echo esc_attr( $styles['container_border_color'] ); ?>" data-default-color="<?php echo esc_attr( $styles['container_border_color'] ); ?>" />
                             </div>
                             <div class="stce-admin-field-row">
-                                <label for="stce-container-border-width"><?php esc_html_e( 'Grosor del borde (px)', 'step-cost-estimator' ); ?></label>
+                                <label for="stce-container-border-width"><?php esc_html_e( 'Border width (px)', 'step-cost-estimator' ); ?></label>
                                 <input type="number" id="stce-container-border-width" class="stce-admin-control" min="0" max="12" step="1" />
                             </div>
                             <div class="stce-admin-field-row">
-                                <label for="stce-container-border-style"><?php esc_html_e( 'Estilo del borde', 'step-cost-estimator' ); ?></label>
+                                <label for="stce-container-border-style"><?php esc_html_e( 'Border style', 'step-cost-estimator' ); ?></label>
                                 <select id="stce-container-border-style" class="stce-admin-control">
-                                    <option value="solid"><?php esc_html_e( 'Continuo', 'step-cost-estimator' ); ?></option>
-                                    <option value="dashed"><?php esc_html_e( 'Discontinuo', 'step-cost-estimator' ); ?></option>
-                                    <option value="dotted"><?php esc_html_e( 'Punteado', 'step-cost-estimator' ); ?></option>
-                                    <option value="none"><?php esc_html_e( 'Sin borde', 'step-cost-estimator' ); ?></option>
+                                    <option value="solid"><?php esc_html_e( 'Solid', 'step-cost-estimator' ); ?></option>
+                                    <option value="dashed"><?php esc_html_e( 'Dashed', 'step-cost-estimator' ); ?></option>
+                                    <option value="dotted"><?php esc_html_e( 'Dotted', 'step-cost-estimator' ); ?></option>
+                                    <option value="none"><?php esc_html_e( 'No border', 'step-cost-estimator' ); ?></option>
                                 </select>
                             </div>
                         </div>
 
                         <div class="stce-admin-card">
-                            <h3><?php esc_html_e( 'Campos del formulario', 'step-cost-estimator' ); ?></h3>
+                            <h3><?php esc_html_e( 'Form fields', 'step-cost-estimator' ); ?></h3>
                             <div class="stce-admin-field-row">
-                                <label for="stce-field-background-color"><?php esc_html_e( 'Color de fondo del campo', 'step-cost-estimator' ); ?></label>
+                                <label for="stce-field-background-color"><?php esc_html_e( 'Field background color', 'step-cost-estimator' ); ?></label>
                                 <input type="text" id="stce-field-background-color" class="stce-color-field" value="<?php echo esc_attr( $styles['field_background_color'] ); ?>" data-default-color="<?php echo esc_attr( $styles['field_background_color'] ); ?>" />
                             </div>
                             <div class="stce-admin-field-row">
-                                <label for="stce-field-text-color"><?php esc_html_e( 'Color del texto del campo', 'step-cost-estimator' ); ?></label>
+                                <label for="stce-field-text-color"><?php esc_html_e( 'Field text color', 'step-cost-estimator' ); ?></label>
                                 <input type="text" id="stce-field-text-color" class="stce-color-field" value="<?php echo esc_attr( $styles['field_text_color'] ); ?>" data-default-color="<?php echo esc_attr( $styles['field_text_color'] ); ?>" />
                             </div>
                             <div class="stce-admin-field-row">
-                                <label for="stce-field-border-color"><?php esc_html_e( 'Color del borde del campo', 'step-cost-estimator' ); ?></label>
+                                <label for="stce-field-border-color"><?php esc_html_e( 'Field border color', 'step-cost-estimator' ); ?></label>
                                 <input type="text" id="stce-field-border-color" class="stce-color-field" value="<?php echo esc_attr( $styles['field_border_color'] ); ?>" data-default-color="<?php echo esc_attr( $styles['field_border_color'] ); ?>" />
                             </div>
                             <div class="stce-admin-field-row">
-                                <label for="stce-field-radius"><?php esc_html_e( 'Redondeo del campo (px)', 'step-cost-estimator' ); ?></label>
+                                <label for="stce-field-radius"><?php esc_html_e( 'Field radius (px)', 'step-cost-estimator' ); ?></label>
                                 <input type="number" id="stce-field-radius" class="stce-admin-control" min="0" max="40" step="1" />
                             </div>
                         </div>
 
                     </div>
                     <div class="stce-admin-appearance-preview">
-                        <h3><?php esc_html_e( 'Previsualización', 'step-cost-estimator' ); ?></h3>
+                        <h3><?php esc_html_e( 'Preview', 'step-cost-estimator' ); ?></h3>
                         <div class="stce-admin-preview-box">
-                            <strong class="stce-preview-title"><?php esc_html_e( 'Simulador de costos', 'step-cost-estimator' ); ?></strong>
-                            <p class="stce-preview-text"><?php esc_html_e( 'Ejemplo de vista previa con los estilos seleccionados.', 'step-cost-estimator' ); ?></p>
-                            <label class="stce-preview-field-label"><?php esc_html_e( 'Selecciona una opción', 'step-cost-estimator' ); ?></label>
+                            <strong class="stce-preview-title"><?php esc_html_e( 'Cost estimator', 'step-cost-estimator' ); ?></strong>
+                            <p class="stce-preview-text"><?php esc_html_e( 'Preview with the selected styles.', 'step-cost-estimator' ); ?></p>
+                            <label class="stce-preview-field-label"><?php esc_html_e( 'Select an option', 'step-cost-estimator' ); ?></label>
                             <div class="stce-preview-field">Landing page — 250 €</div>
-                            <button type="button" class="stce-preview-button"><?php esc_html_e( 'Simular', 'step-cost-estimator' ); ?></button>
+                            <button type="button" class="stce-preview-button"><?php esc_html_e( 'Calculate', 'step-cost-estimator' ); ?></button>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
         <textarea id="stce_calculator_json" name="<?php echo esc_attr( self::OPTION_KEY ); ?>[calculator_json]" class="stce-config-json" style="display:none;"><?php echo esc_textarea( $json ); ?></textarea>
-        <p class="description"><?php esc_html_e( 'Utiliza los controles para editar el simulador de forma visual. El JSON oculto se actualiza automáticamente antes de guardar.', 'step-cost-estimator' ); ?></p>
+        <p class="description"><?php esc_html_e( 'Use the controls to edit the calculator visually. The hidden JSON is updated automatically before saving.', 'step-cost-estimator' ); ?></p>
         <?php
     }
 
@@ -547,47 +547,47 @@ class STCE_Admin {
 
     private function get_default_json() {
         $default = array(
-            'title'       => 'Simulador de costos',
-            'description' => 'Elige las opciones que necesitas y obtén una estimación automática.',
+            'title'       => __( 'Cost estimator', 'step-cost-estimator' ),
+            'description' => __( 'Choose the options you need and get an instant estimate.', 'step-cost-estimator' ),
             'styles'      => $this->get_default_styles(),
             'steps'       => array(
                 array(
-                    'title'  => 'Tipo de proyecto',
+                    'title'  => __( 'Project type', 'step-cost-estimator' ),
                     'fields' => array(
                         array(
                             'id'      => 'service_type',
-                            'label'   => 'Tipo de servicio',
+                            'label'   => __( 'Service type', 'step-cost-estimator' ),
                             'type'    => 'select',
                             'options' => array(
-                                array( 'label' => 'Blog corporativo', 'price' => 380 ),
-                                array( 'label' => 'Landing page', 'price' => 250 ),
-                                array( 'label' => 'Tienda en línea', 'price' => 950 ),
+                                array( 'label' => __( 'Corporate blog', 'step-cost-estimator' ), 'price' => 380 ),
+                                array( 'label' => __( 'Landing page', 'step-cost-estimator' ), 'price' => 250 ),
+                                array( 'label' => __( 'Online store', 'step-cost-estimator' ), 'price' => 950 ),
                             ),
                         ),
                         array(
                             'id'      => 'page_count',
-                            'label'   => 'Número de páginas',
+                            'label'   => __( 'Number of pages', 'step-cost-estimator' ),
                             'type'    => 'select',
                             'options' => array(
-                                array( 'label' => '1-3 páginas', 'price' => 0 ),
-                                array( 'label' => '4-7 páginas', 'price' => 220 ),
-                                array( 'label' => '8+ páginas', 'price' => 420 ),
+                                array( 'label' => __( '1-3 pages', 'step-cost-estimator' ), 'price' => 0 ),
+                                array( 'label' => __( '4-7 pages', 'step-cost-estimator' ), 'price' => 220 ),
+                                array( 'label' => __( '8+ pages', 'step-cost-estimator' ), 'price' => 420 ),
                             ),
                         ),
                     ),
                 ),
                 array(
-                    'title'  => 'Extras',
+                    'title'  => __( 'Extras', 'step-cost-estimator' ),
                     'fields' => array(
                         array(
                             'id'    => 'seo',
-                            'label' => 'Optimización SEO',
+                            'label' => __( 'SEO optimization', 'step-cost-estimator' ),
                             'type'  => 'checkbox',
                             'price' => 180,
                         ),
                         array(
                             'id'    => 'support',
-                            'label' => 'Soporte mensual',
+                            'label' => __( 'Monthly support', 'step-cost-estimator' ),
                             'type'  => 'checkbox',
                             'price' => 120,
                         ),

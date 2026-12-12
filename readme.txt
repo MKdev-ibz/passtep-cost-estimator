@@ -2,31 +2,42 @@
 Contributors: desarrollowebdigital
 Tags: calculator, cost estimator, quote, price calculator, form
 Requires at least: 5.8
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.1
+Stable tag: 1.2.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Multi-step cost calculator. Configure steps, fields and prices, style every element, and embed with a shortcode.
+A lightweight, privacy-friendly price calculator: visitors answer a few steps and see an instant estimate, with nothing sent to any server.
 
 == Description ==
 
-Step Cost Estimator lets you build interactive cost calculators for services or products. Define a sequence of steps, add fields to each step, assign prices per option and your visitors get an instant estimate.
+Step Cost Estimator adds a step-by-step cost calculator to your site. You define the steps, the fields and the price of each option; your visitors pick what they need and see the estimated total at once. It is built for service businesses, shops and freelancers who want to show a ballpark price without making people fill in a contact form first.
+
+**What makes it different**
+
+* **Nothing leaves the browser.** The total is calculated with JavaScript on the visitor's device. No form submissions, no database entries, no cookies, no external services and no API keys, so there is no personal data to manage.
+* **Light on every page.** Its CSS and JavaScript load only on pages that show the calculator. No jQuery on the front end.
+* **Accessible by design.** The dropdowns are a custom component with full ARIA support and keyboard navigation, and they look the same in every browser. The plugin checks whether your field background is light or dark and sets the browser color scheme to match, so native controls stay readable.
+* **Styled without CSS.** Fonts, sizes, colors, buttons, borders, radius, padding, width and shadow from the settings screen, with a live preview and six ready-made presets.
+* **No account, no upsell.** Everything described here is included. There is no premium version.
 
 **Features**
 
 * Visual editor for steps, fields and options. No code required.
-* Field types: dropdown, checkbox, number.
-* Full style controls: fonts, sizes, weights, alignment, six color tokens, button hover, container radius, padding, max width, shadow, border, form field colors.
-* Native WordPress color picker (Iris) with live preview.
-* Six built-in style presets: default, modern, minimal, corporate, vibrant, dark.
-* Custom accessible dropdown replacement for consistent styling across browsers, with full ARIA and keyboard support.
-* Automatic color-scheme detection based on field background luminance.
-* Client-side calculation. No data leaves the visitor's browser, no server calls, no external services.
-* Currency setting (euro, US dollar, pound sterling, Mexican, Argentine, Colombian and Chilean peso, Swiss franc). Prices are formatted with Intl.NumberFormat in the site language.
+* Field types: dropdown, checkbox and number (quantity × price).
+* Six style presets: default, modern, minimal, corporate, vibrant and dark.
+* Native WordPress color picker with live preview.
+* Currency setting: euro, US dollar, pound sterling, Mexican, Argentine, Colombian and Chilean peso, Swiss franc. Prices are formatted in the language of the site. Developers can add currencies with the `stce_currency_options` filter.
+* Translation ready, including the JavaScript texts. Spanish translation included.
+* Deleting the plugin removes its settings.
 
-Insert `[step-cost-estimator]` in any page, post or widget area.
+Insert `[step-cost-estimator]` in any page, post or widget area. It works in the block editor (Shortcode block), the classic editor and page builders that support shortcodes.
+
+**Good to know**
+
+* There is one calculator per site, which you can insert on as many pages as you like.
+* Because the calculation runs in the browser, the price list is included in the page. If prices must stay hidden until someone submits a form, this plugin is not the right fit.
 
 == Installation ==
 
@@ -49,6 +60,10 @@ Yes. The `[step-cost-estimator]` shortcode works in the classic editor, the Gute
 
 Yes. Because the calculation happens client-side, the full price configuration is embedded in a `data-config` attribute on the calculator. If you need to hide prices until form submission, this plugin is not the right fit.
 
+= Can I have several different calculators? =
+
+Not at the moment. There is one calculator per site, and you can insert it on as many pages as you like.
+
 = Which browsers are supported? =
 
 All evergreen browsers (Chrome, Edge, Firefox, Safari). The plugin uses the CSS `color-mix()` function for dropdown hover states, with a graceful fallback for older browsers.
@@ -59,19 +74,26 @@ Yes. Choose the currency in the Content tab of the editor; the euro is the defau
 
 == Screenshots ==
 
-1. Multi-step cost calculator on the front end.
-2. Visual editor for steps and fields.
-3. Complete style controls with live preview.
-4. Six built-in style presets.
+1. The calculator on the front end, with the accessible dropdown open.
+2. Last step: checkboxes, a quantity field and the estimated total.
+3. Visual editor for steps, fields and prices.
+4. Style controls with live preview.
+5. Six built-in presets. Here, the dark preset applied in the preview.
 
 == Changelog ==
 
-= 1.2.1 =
+= 1.2.2 - 2026-12-12 =
+* All interface texts are now written in English and can be translated. A Spanish translation is included.
+* The example calculator shown before you configure your own can be translated too.
+* Translations are loaded by WordPress automatically from translate.wordpress.org.
+* Tested with WordPress 7.2.
+
+= 1.2.1 - 2026-12-07 =
 * Fixed: in the style preview, large titles that wrap onto two lines no longer overlap.
 * The style preview shows the real title and description of the calculator instead of placeholder text.
 * Readme: currency information updated.
 
-= 1.2.0 =
+= 1.2.0 - 2026-12-07 =
 * Performance: the calculator CSS and JS load only on pages that use the shortcode.
 * Added a currency setting; prices use the site language format instead of a fixed es-ES / EUR.
 * All front-end and admin JavaScript strings are now translatable.

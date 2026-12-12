@@ -51,13 +51,13 @@ class STCE_Public {
                 'locale'   => str_replace( '_', '-', determine_locale() ),
                 'currency' => isset( $config['currency'] ) ? (string) $config['currency'] : 'EUR',
                 'i18n'     => array(
-                    'invalidConfig' => __( 'La configuración del simulador no es válida.', 'step-cost-estimator' ),
-                    'previous'      => __( 'Anterior', 'step-cost-estimator' ),
-                    'next'          => __( 'Siguiente', 'step-cost-estimator' ),
-                    'finish'        => __( 'Finalizar', 'step-cost-estimator' ),
+                    'invalidConfig' => __( 'The calculator settings are not valid.', 'step-cost-estimator' ),
+                    'previous'      => __( 'Previous', 'step-cost-estimator' ),
+                    'next'          => __( 'Next', 'step-cost-estimator' ),
+                    'finish'        => __( 'Finish', 'step-cost-estimator' ),
                     /* translators: 1: current step, 2: total steps. */
-                    'stepOf'        => __( 'Paso %1$d de %2$d', 'step-cost-estimator' ),
-                    'totalNote'     => __( 'Total calculado en función de tus selecciones.', 'step-cost-estimator' ),
+                    'stepOf'        => __( 'Step %1$d of %2$d', 'step-cost-estimator' ),
+                    'totalNote'     => __( 'Total calculated from your selections.', 'step-cost-estimator' ),
                 ),
             )
         );
@@ -66,8 +66,8 @@ class STCE_Public {
     public function render_shortcode( $atts = array() ) {
         $this->enqueue_for_calculator();
         $config = $this->get_calculator_config_array();
-        $title = isset( $config['title'] ) ? $config['title'] : __( 'Simulador de costos', 'step-cost-estimator' );
-        $description = isset( $config['description'] ) ? $config['description'] : __( 'Elige tus servicios y recibe una estimación instantánea.', 'step-cost-estimator' );
+        $title = isset( $config['title'] ) ? $config['title'] : __( 'Cost estimator', 'step-cost-estimator' );
+        $description = isset( $config['description'] ) ? $config['description'] : __( 'Choose your services and get an instant estimate.', 'step-cost-estimator' );
         $styles = isset( $config['styles'] ) && is_array( $config['styles'] ) ? $config['styles'] : array();
 
         $style_map = $this->build_style_map( $styles );
@@ -86,7 +86,7 @@ class STCE_Public {
             <div class="stce-form"></div>
             <div class="stce-step-actions"></div>
             <div class="stce-total">
-                <?php esc_html_e( 'Total estimado:', 'step-cost-estimator' ); ?> <span class="stce-total-value">0</span>
+                <?php esc_html_e( 'Estimated total:', 'step-cost-estimator' ); ?> <span class="stce-total-value">0</span>
             </div>
             <div class="stce-results"></div>
         </div>
@@ -200,47 +200,47 @@ class STCE_Public {
 
     private function get_default_json() {
         $default = array(
-            'title'       => 'Simulador de costos',
-            'description' => 'Elige las opciones que necesitas y obtén una estimación automática.',
+            'title'       => __( 'Cost estimator', 'step-cost-estimator' ),
+            'description' => __( 'Choose the options you need and get an instant estimate.', 'step-cost-estimator' ),
             'styles'      => $this->get_default_styles(),
             'steps'       => array(
                 array(
-                    'title'  => 'Tipo de proyecto',
+                    'title'  => __( 'Project type', 'step-cost-estimator' ),
                     'fields' => array(
                         array(
                             'id'      => 'service_type',
-                            'label'   => 'Tipo de servicio',
+                            'label'   => __( 'Service type', 'step-cost-estimator' ),
                             'type'    => 'select',
                             'options' => array(
-                                array( 'label' => 'Blog corporativo', 'price' => 380 ),
-                                array( 'label' => 'Landing page', 'price' => 250 ),
-                                array( 'label' => 'Tienda en línea', 'price' => 950 ),
+                                array( 'label' => __( 'Corporate blog', 'step-cost-estimator' ), 'price' => 380 ),
+                                array( 'label' => __( 'Landing page', 'step-cost-estimator' ), 'price' => 250 ),
+                                array( 'label' => __( 'Online store', 'step-cost-estimator' ), 'price' => 950 ),
                             ),
                         ),
                         array(
                             'id'      => 'page_count',
-                            'label'   => 'Número de páginas',
+                            'label'   => __( 'Number of pages', 'step-cost-estimator' ),
                             'type'    => 'select',
                             'options' => array(
-                                array( 'label' => '1-3 páginas', 'price' => 0 ),
-                                array( 'label' => '4-7 páginas', 'price' => 220 ),
-                                array( 'label' => '8+ páginas', 'price' => 420 ),
+                                array( 'label' => __( '1-3 pages', 'step-cost-estimator' ), 'price' => 0 ),
+                                array( 'label' => __( '4-7 pages', 'step-cost-estimator' ), 'price' => 220 ),
+                                array( 'label' => __( '8+ pages', 'step-cost-estimator' ), 'price' => 420 ),
                             ),
                         ),
                     ),
                 ),
                 array(
-                    'title'  => 'Extras',
+                    'title'  => __( 'Extras', 'step-cost-estimator' ),
                     'fields' => array(
                         array(
                             'id'    => 'seo',
-                            'label' => 'Optimización SEO',
+                            'label' => __( 'SEO optimization', 'step-cost-estimator' ),
                             'type'  => 'checkbox',
                             'price' => 180,
                         ),
                         array(
                             'id'    => 'support',
-                            'label' => 'Soporte mensual',
+                            'label' => __( 'Monthly support', 'step-cost-estimator' ),
                             'type'  => 'checkbox',
                             'price' => 120,
                         ),
