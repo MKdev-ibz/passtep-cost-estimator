@@ -2,15 +2,15 @@
 /**
  * Limpieza al borrar el plugin: elimina su configuración.
  *
- * @package Step_Cost_Estimator
+ * @package Passtep_Cost_Estimator
  */
 
 if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 	exit;
 }
 
-delete_option( 'stce_settings' );
+delete_option( 'passtep_settings' );
 
 if ( is_multisite() ) {
-	delete_site_option( 'stce_settings' );
+	delete_site_option( 'passtep_settings' );
 }

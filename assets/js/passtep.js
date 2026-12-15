@@ -1,9 +1,9 @@
 (function (document) {
     'use strict';
 
-    var I18N = window.stceData && window.stceData.i18n ? window.stceData.i18n : {};
-    var LOCALE = window.stceData && window.stceData.locale ? window.stceData.locale : 'es-ES';
-    var CURRENCY = window.stceData && window.stceData.currency ? window.stceData.currency : 'EUR';
+    var I18N = window.passtepData && window.passtepData.i18n ? window.passtepData.i18n : {};
+    var LOCALE = window.passtepData && window.passtepData.locale ? window.passtepData.locale : 'es-ES';
+    var CURRENCY = window.passtepData && window.passtepData.currency ? window.passtepData.currency : 'EUR';
 
     function t(key, fallback) {
         return I18N[key] || fallback;
@@ -35,7 +35,7 @@
     function buildField(field) {
         if (field.type === 'checkbox') {
             var checkboxWrapper = document.createElement('div');
-            checkboxWrapper.className = 'stce-field-checkbox';
+            checkboxWrapper.className = 'passtep-field-checkbox';
 
             var checkbox = document.createElement('input');
             checkbox.type = 'checkbox';
@@ -57,7 +57,7 @@
         }
 
         var fieldWrapper = document.createElement('div');
-        fieldWrapper.className = 'stce-field';
+        fieldWrapper.className = 'passtep-field';
 
         var label = document.createElement('label');
         label.setAttribute('for', field.id);
@@ -84,7 +84,7 @@
     // browser respects our color/background/border tokens.
     function buildCustomSelect(field) {
         var wrapper = document.createElement('div');
-        wrapper.className = 'stce-field';
+        wrapper.className = 'passtep-field';
 
         var label = document.createElement('label');
         label.setAttribute('for', field.id + '-btn');
@@ -92,13 +92,13 @@
         wrapper.appendChild(label);
 
         var selectWrapper = document.createElement('div');
-        selectWrapper.className = 'stce-select-wrapper';
+        selectWrapper.className = 'passtep-select-wrapper';
 
         var options = field.options || [];
 
         var button = document.createElement('button');
         button.type = 'button';
-        button.className = 'stce-select-button';
+        button.className = 'passtep-select-button';
         button.id = field.id + '-btn';
         button.dataset.fieldId = field.id;
         button.dataset.selectedIndex = '0';
@@ -106,11 +106,11 @@
         button.setAttribute('aria-expanded', 'false');
 
         var buttonLabel = document.createElement('span');
-        buttonLabel.className = 'stce-select-button__label';
+        buttonLabel.className = 'passtep-select-button__label';
         buttonLabel.textContent = (options[0] && options[0].label) || '';
 
         var buttonArrow = document.createElement('span');
-        buttonArrow.className = 'stce-select-button__arrow';
+        buttonArrow.className = 'passtep-select-button__arrow';
         buttonArrow.setAttribute('aria-hidden', 'true');
         buttonArrow.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8"><path fill="currentColor" d="M6 8L0 0h12z"/></svg>';
 
@@ -118,7 +118,7 @@
         button.appendChild(buttonArrow);
 
         var list = document.createElement('ul');
-        list.className = 'stce-select-options';
+        list.className = 'passtep-select-options';
         list.setAttribute('role', 'listbox');
         list.setAttribute('aria-labelledby', button.id);
         list.hidden = true;
@@ -132,7 +132,7 @@
                 li.setAttribute('aria-selected', i === idx ? 'true' : 'false');
             });
             closeList();
-            button.dispatchEvent(new CustomEvent('stce-select-change', { bubbles: true }));
+            button.dispatchEvent(new CustomEvent('passtep-select-change', { bubbles: true }));
             button.focus();
         }
 
@@ -151,7 +151,7 @@
 
         options.forEach(function (option, idx) {
             var li = document.createElement('li');
-            li.className = 'stce-select-option';
+            li.className = 'passtep-select-option';
             li.setAttribute('role', 'option');
             li.setAttribute('tabindex', '-1');
             li.dataset.index = String(idx);
@@ -212,25 +212,25 @@
             return;
         }
 
-        var formHost = container.querySelector('.stce-form');
+        var formHost = container.querySelector('.passtep-form');
         formHost.innerHTML = '';
 
         var form = document.createElement('div');
-        form.className = 'stce-form-inner';
+        form.className = 'passtep-form-inner';
 
         var stepProgress = document.createElement('div');
-        stepProgress.className = 'stce-step-progress';
+        stepProgress.className = 'passtep-step-progress';
         form.appendChild(stepProgress);
 
         var steps = [];
         config.steps.forEach(function (step, index) {
             var stepElement = document.createElement('div');
-            stepElement.className = 'stce-step-page';
+            stepElement.className = 'passtep-step-page';
             stepElement.dataset.stepIndex = index;
 
             if (step.title) {
                 var stepTitle = document.createElement('div');
-                stepTitle.className = 'stce-step-title';
+                stepTitle.className = 'passtep-step-title';
                 stepTitle.textContent = step.title;
                 stepElement.appendChild(stepTitle);
             }
@@ -244,16 +244,16 @@
         });
 
         var actionBar = document.createElement('div');
-        actionBar.className = 'stce-step-actions';
+        actionBar.className = 'passtep-step-actions';
 
         var backButton = document.createElement('button');
         backButton.type = 'button';
-        backButton.className = 'stce-step-button';
+        backButton.className = 'passtep-step-button';
         backButton.textContent = t('previous', 'Previous');
 
         var nextButton = document.createElement('button');
         nextButton.type = 'button';
-        nextButton.className = 'stce-step-button button-primary';
+        nextButton.className = 'passtep-step-button button-primary';
         nextButton.textContent = t('next', 'Next');
 
         actionBar.appendChild(backButton);
@@ -262,9 +262,9 @@
         formHost.appendChild(form);
         formHost.appendChild(actionBar);
 
-        var totalElement = container.querySelector('.stce-total-value');
-        var totalBox = container.querySelector('.stce-total');
-        var resultsElement = container.querySelector('.stce-results');
+        var totalElement = container.querySelector('.passtep-total-value');
+        var totalBox = container.querySelector('.passtep-total');
+        var resultsElement = container.querySelector('.passtep-results');
 
         var currentStep = 0;
         var showFinalTotal = false;
@@ -350,13 +350,13 @@
 
         form.addEventListener('change', calculateTotal);
         form.addEventListener('input', calculateTotal);
-        form.addEventListener('stce-select-change', calculateTotal);
+        form.addEventListener('passtep-select-change', calculateTotal);
         updateStepVisibility();
         calculateTotal();
     }
 
     document.addEventListener('DOMContentLoaded', function () {
-        var calculators = document.querySelectorAll('.stce-calculator');
+        var calculators = document.querySelectorAll('.passtep-calculator');
 
         calculators.forEach(function (calculator) {
             var config = getConfig(calculator);

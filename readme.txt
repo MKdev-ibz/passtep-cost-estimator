@@ -1,10 +1,10 @@
-=== Step Cost Estimator ===
+=== Passtep – Cost Estimator ===
 Contributors: desarrollowebdigital
 Tags: calculator, cost estimator, quote, price calculator, form
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.2
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ A lightweight, privacy-friendly price calculator: visitors answer a few steps an
 
 == Description ==
 
-Step Cost Estimator adds a step-by-step cost calculator to your site. You define the steps, the fields and the price of each option; your visitors pick what they need and see the estimated total at once. It is built for service businesses, shops and freelancers who want to show a ballpark price without making people fill in a contact form first.
+Passtep adds a step-by-step cost calculator to your site. You define the steps, the fields and the price of each option; your visitors pick what they need and see the estimated total at once. It is built for service businesses, shops and freelancers who want to show a ballpark price without making people fill in a contact form first.
 
 **What makes it different**
 
@@ -28,11 +28,11 @@ Step Cost Estimator adds a step-by-step cost calculator to your site. You define
 * Field types: dropdown, checkbox and number (quantity × price).
 * Six style presets: default, modern, minimal, corporate, vibrant and dark.
 * Native WordPress color picker with live preview.
-* Currency setting: euro, US dollar, pound sterling, Mexican, Argentine, Colombian and Chilean peso, Swiss franc. Prices are formatted in the language of the site. Developers can add currencies with the `stce_currency_options` filter.
+* Currency setting: euro, US dollar, pound sterling, Mexican, Argentine, Colombian and Chilean peso, Swiss franc. Prices are formatted in the language of the site. Developers can add currencies with the `passtep_currency_options` filter.
 * Translation ready, including the JavaScript texts. Spanish translation included.
 * Deleting the plugin removes its settings.
 
-Insert `[step-cost-estimator]` in any page, post or widget area. It works in the block editor (Shortcode block), the classic editor and page builders that support shortcodes.
+Insert `[passtep-cost-estimator]` in any page, post or widget area. It works in the block editor (Shortcode block), the classic editor and page builders that support shortcodes.
 
 **Good to know**
 
@@ -41,10 +41,10 @@ Insert `[step-cost-estimator]` in any page, post or widget area. It works in the
 
 == Installation ==
 
-1. Upload the `step-cost-estimator` folder to `/wp-content/plugins/` or install the plugin from the WordPress plugin directory.
+1. Upload the `passtep-cost-estimator` folder to `/wp-content/plugins/` or install the plugin from the WordPress plugin directory.
 2. Activate the plugin through the Plugins menu in WordPress.
-3. Go to Step Cost Estimator in the admin sidebar to configure steps, fields and styles.
-4. Add `[step-cost-estimator]` to any page or post to display the calculator.
+3. Go to Passtep in the admin sidebar to configure steps, fields and styles.
+4. Add `[passtep-cost-estimator]` to any page or post to display the calculator.
 
 == Frequently Asked Questions ==
 
@@ -54,7 +54,7 @@ No. The calculation runs entirely in the browser using JavaScript. No data leave
 
 = Can I use it with page builders like Elementor or Gutenberg? =
 
-Yes. The `[step-cost-estimator]` shortcode works in the classic editor, the Gutenberg shortcode block, and page builders that support shortcodes.
+Yes. The `[passtep-cost-estimator]` shortcode works in the classic editor, the Gutenberg shortcode block, and page builders that support shortcodes.
 
 = Are the prices visible in the page source? =
 
@@ -70,7 +70,7 @@ All evergreen browsers (Chrome, Edge, Firefox, Safari). The plugin uses the CSS 
 
 = Can I customize the currency? =
 
-Yes. Choose the currency in the Content tab of the editor; the euro is the default. Prices are formatted in the language of the site. Developers can add or remove currencies with the `stce_currency_options` filter (ISO 4217 code => name).
+Yes. Choose the currency in the Content tab of the editor; the euro is the default. Prices are formatted in the language of the site. Developers can add or remove currencies with the `passtep_currency_options` filter (ISO 4217 code => name).
 
 == Screenshots ==
 
@@ -81,6 +81,10 @@ Yes. Choose the currency in the Content tab of the editor; the euro is the defau
 5. Six built-in presets. Here, the dark preset applied in the preview.
 
 == Changelog ==
+
+= 1.3.0 - 2026-12-15 =
+* The plugin is now called Passtep – Cost Estimator.
+* The shortcode is `[passtep-cost-estimator]`, and functions, filters, CSS classes and settings use the `passtep` prefix.
 
 = 1.2.2 - 2026-12-12 =
 * All interface texts are now written in English and can be translated. A Spanish translation is included.

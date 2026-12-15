@@ -1,0 +1,306 @@
+.passtep-calculator {
+  background: var(--passtep-background-color, #ffffff);
+  border-radius: var(--passtep-container-radius, 18px);
+  border-style: var(--passtep-container-border-style, solid);
+  border-width: var(--passtep-container-border-width, 0px);
+  border-color: var(--passtep-container-border-color, #e5e7eb);
+  box-shadow: var(--passtep-container-shadow, 0 20px 55px rgba(15, 23, 42, 0.08));
+  max-width: var(--passtep-container-max-width, 780px);
+  margin: 2rem auto;
+  padding: var(--passtep-container-padding, 32px);
+  font-family: var(--passtep-body-font-family, 'Inter', sans-serif);
+  font-size: var(--passtep-body-font-size, 16px);
+  color: var(--passtep-body-color, #17212b);
+  box-sizing: border-box;
+  color-scheme: var(--passtep-color-scheme, light);
+}
+
+.passtep-header {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  margin-bottom: 1.5rem;
+}
+
+.passtep-calculator h2 {
+  margin: 0;
+  font-family: var(--passtep-title-font-family, 'Inter', sans-serif);
+  font-size: var(--passtep-title-font-size, 28px);
+  font-weight: var(--passtep-title-font-weight, 700);
+  line-height: 1.15;
+  color: var(--passtep-title-color, #1a73e8);
+  text-align: var(--passtep-title-align, left);
+}
+
+.passtep-description {
+  margin: 0.75rem 0 0;
+  color: var(--passtep-body-color, #4b5563);
+  max-width: 640px;
+  text-align: var(--passtep-title-align, left);
+}
+
+.passtep-step-page {
+  background: transparent;
+  border-radius: var(--passtep-container-radius, 16px);
+  padding: 0.5rem 0;
+  margin-bottom: 1rem;
+}
+
+.passtep-step-progress {
+  margin-bottom: 1rem;
+  font-weight: 700;
+  color: var(--passtep-accent-color, #ff8c00);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.passtep-step-title {
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: var(--passtep-primary-color, #1a73e8);
+  font-size: 1.25rem;
+}
+
+.passtep-step-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+}
+
+.passtep-step-button {
+  padding: 0.85rem 1.4rem;
+  border-radius: var(--passtep-button-radius, 12px);
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: transparent;
+  color: var(--passtep-body-color, #111827);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 600;
+  transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.passtep-step-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: rgba(15, 23, 42, 0.04);
+}
+
+.passtep-step-button.button-primary {
+  background: var(--passtep-button-color, #1a73e8);
+  border-color: var(--passtep-button-color, #1a73e8);
+  color: var(--passtep-button-text-color, #ffffff);
+}
+
+.passtep-step-button.button-primary:hover:not(:disabled) {
+  background: var(--passtep-button-hover-color, #1557b0);
+  border-color: var(--passtep-button-hover-color, #1557b0);
+}
+
+.passtep-step-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.passtep-field {
+  margin-bottom: 1.3rem;
+}
+
+.passtep-field > label {
+  display: block;
+  margin-bottom: 0.55rem;
+  font-weight: 600;
+  color: var(--passtep-body-color, #111827);
+}
+
+.passtep-field input[type="number"] {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--passtep-field-border-color, #d1d5db);
+  border-radius: var(--passtep-field-radius, 12px);
+  background: var(--passtep-field-background-color, #fff);
+  color: var(--passtep-field-text-color, #111827);
+  font-family: inherit;
+  font-size: inherit;
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.03);
+  box-sizing: border-box;
+}
+
+.passtep-field input[type="number"]:focus {
+  outline: none;
+  border-color: var(--passtep-primary-color, #1a73e8);
+  box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.15);
+}
+
+/* Custom <select> replacement: <button> + <ul role="listbox">.
+   Necesario porque Chrome/Edge en Windows ignoran el CSS de <option> nativos.
+   Con esto, cada token (--passtep-field-*) manda de verdad. */
+.passtep-select-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.passtep-select-button {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--passtep-field-border-color, #d1d5db);
+  border-radius: var(--passtep-field-radius, 12px);
+  background: var(--passtep-field-background-color, #fff);
+  color: var(--passtep-field-text-color, #111827);
+  font-family: inherit;
+  font-size: inherit;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.03);
+  box-sizing: border-box;
+}
+
+.passtep-select-button:focus {
+  outline: none;
+  border-color: var(--passtep-primary-color, #1a73e8);
+  box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.15);
+}
+
+.passtep-select-button__label {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.passtep-select-button__arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+  height: 8px;
+  flex-shrink: 0;
+  opacity: 0.6;
+  transition: transform 0.15s ease;
+}
+
+.passtep-select-button[aria-expanded="true"] .passtep-select-button__arrow {
+  transform: rotate(180deg);
+}
+
+.passtep-select-options {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 20;
+  background: var(--passtep-field-background-color, #ffffff);
+  color: var(--passtep-field-text-color, #111827);
+  border: 1px solid var(--passtep-field-border-color, #d1d5db);
+  border-radius: var(--passtep-field-radius, 12px);
+  padding: 0.35rem;
+  margin: 0;
+  list-style: none;
+  max-height: 260px;
+  overflow-y: auto;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.15);
+}
+
+.passtep-select-option {
+  padding: 0.65rem 0.85rem;
+  border-radius: calc(var(--passtep-field-radius, 12px) * 0.55);
+  cursor: pointer;
+  color: var(--passtep-field-text-color, #111827);
+  transition: background 0.1s ease, color 0.1s ease;
+  list-style: none;
+}
+
+/* Hover y opción seleccionada usan un tinte translúcido del propio field_text_color,
+   así el contraste queda garantizado sin depender de primary_color / button_text_color. */
+.passtep-select-option:hover,
+.passtep-select-option:focus {
+  background-color: color-mix(in srgb, var(--passtep-field-text-color, #111827) 10%, transparent);
+  color: var(--passtep-field-text-color, #111827);
+  outline: none;
+}
+
+.passtep-select-option[aria-selected="true"] {
+  background-color: color-mix(in srgb, var(--passtep-field-text-color, #111827) 16%, transparent);
+  color: var(--passtep-field-text-color, #111827);
+  font-weight: 600;
+}
+
+/* Fallback para navegadores sin color-mix(). */
+@supports not (background-color: color-mix(in srgb, red, blue)) {
+  .passtep-select-option:hover,
+  .passtep-select-option:focus,
+  .passtep-select-option[aria-selected="true"] {
+    background-color: rgba(127, 127, 127, 0.18);
+    color: var(--passtep-field-text-color, #111827);
+  }
+  .passtep-select-option[aria-selected="true"] {
+    font-weight: 600;
+  }
+}
+
+.passtep-field-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--passtep-field-border-color, #e5e7eb);
+  border-radius: var(--passtep-field-radius, 12px);
+  background: var(--passtep-field-background-color, #fff);
+  color: var(--passtep-field-text-color, #111827);
+  margin-bottom: 1.3rem;
+  cursor: pointer;
+}
+
+.passtep-field-checkbox input[type="checkbox"] {
+  margin: 0;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--passtep-primary-color, #1a73e8);
+}
+
+.passtep-field-checkbox label {
+  margin: 0;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.passtep-total {
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--passtep-body-color, #111827);
+}
+
+.passtep-total-value {
+  color: var(--passtep-primary-color, #1a73e8);
+}
+
+.passtep-results {
+  margin-top: 1rem;
+  color: var(--passtep-body-color, #374151);
+  opacity: 0.85;
+}
+
+@media (max-width: 640px) {
+  .passtep-calculator {
+    padding: calc(var(--passtep-container-padding, 32px) * 0.6);
+    margin: 1rem auto;
+  }
+
+  .passtep-step-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .passtep-step-button {
+    width: 100%;
+  }
+}

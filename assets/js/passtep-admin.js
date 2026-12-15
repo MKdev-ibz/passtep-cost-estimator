@@ -5,9 +5,9 @@
     var sprintf = wp.i18n.sprintf;
 
     var FIELD_TYPE_LABELS = {
-        select: __('Dropdown', 'step-cost-estimator'),
-        checkbox: __('Checkbox', 'step-cost-estimator'),
-        number: __('Number', 'step-cost-estimator'),
+        select: __('Dropdown', 'passtep-cost-estimator'),
+        checkbox: __('Checkbox', 'passtep-cost-estimator'),
+        number: __('Number', 'passtep-cost-estimator'),
     };
 
     var DEFAULT_STYLES = {
@@ -105,32 +105,32 @@
 
     // Map style key → dom id.
     var STYLE_INPUTS = {
-        title_font_family:      '#stce-title-font-family',
-        title_font_size:        '#stce-title-font-size',
-        title_font_weight:      '#stce-title-font-weight',
-        title_align:            '#stce-title-align',
-        body_font_family:       '#stce-font-family',
-        body_font_size:         '#stce-font-size',
-        title_color:            '#stce-title-color',
-        body_color:             '#stce-body-color',
-        primary_color:          '#stce-primary-color',
-        accent_color:           '#stce-accent-color',
-        background_color:       '#stce-background-color',
-        button_color:           '#stce-button-color',
-        button_text_color:      '#stce-button-text-color',
-        button_hover_color:     '#stce-button-hover-color',
-        button_radius:          '#stce-button-radius',
-        container_radius:       '#stce-container-radius',
-        container_padding:      '#stce-container-padding',
-        container_max_width:    '#stce-container-max-width',
-        container_shadow:       '#stce-container-shadow',
-        container_border_color: '#stce-container-border-color',
-        container_border_width: '#stce-container-border-width',
-        container_border_style: '#stce-container-border-style',
-        field_background_color: '#stce-field-background-color',
-        field_border_color:     '#stce-field-border-color',
-        field_text_color:       '#stce-field-text-color',
-        field_radius:           '#stce-field-radius',
+        title_font_family:      '#passtep-title-font-family',
+        title_font_size:        '#passtep-title-font-size',
+        title_font_weight:      '#passtep-title-font-weight',
+        title_align:            '#passtep-title-align',
+        body_font_family:       '#passtep-font-family',
+        body_font_size:         '#passtep-font-size',
+        title_color:            '#passtep-title-color',
+        body_color:             '#passtep-body-color',
+        primary_color:          '#passtep-primary-color',
+        accent_color:           '#passtep-accent-color',
+        background_color:       '#passtep-background-color',
+        button_color:           '#passtep-button-color',
+        button_text_color:      '#passtep-button-text-color',
+        button_hover_color:     '#passtep-button-hover-color',
+        button_radius:          '#passtep-button-radius',
+        container_radius:       '#passtep-container-radius',
+        container_padding:      '#passtep-container-padding',
+        container_max_width:    '#passtep-container-max-width',
+        container_shadow:       '#passtep-container-shadow',
+        container_border_color: '#passtep-container-border-color',
+        container_border_width: '#passtep-container-border-width',
+        container_border_style: '#passtep-container-border-style',
+        field_background_color: '#passtep-field-background-color',
+        field_border_color:     '#passtep-field-border-color',
+        field_text_color:       '#passtep-field-text-color',
+        field_radius:           '#passtep-field-radius',
     };
 
     var INT_KEYS = ['title_font_size', 'body_font_size', 'button_radius', 'container_radius', 'container_padding', 'container_max_width', 'container_border_width', 'field_radius'];
@@ -158,30 +158,30 @@
         var errors = [];
 
         if (!config.title) {
-            errors.push(__('The title cannot be empty.', 'step-cost-estimator'));
+            errors.push(__('The title cannot be empty.', 'passtep-cost-estimator'));
         }
 
         (config.steps || []).forEach(function (step, stepIndex) {
             if (!step.title) {
-                errors.push(sprintf(/* translators: %d: step number. */ __('Step %d must have a title.', 'step-cost-estimator'), stepIndex + 1));
+                errors.push(sprintf(/* translators: %d: step number. */ __('Step %d must have a title.', 'passtep-cost-estimator'), stepIndex + 1));
             }
 
             (step.fields || []).forEach(function (field, fieldIndex) {
                 if (!field.id) {
-                    errors.push(sprintf(/* translators: 1: field number, 2: step number. */ __('Field %1$d in step %2$d must have a key.', 'step-cost-estimator'), fieldIndex + 1, stepIndex + 1));
+                    errors.push(sprintf(/* translators: 1: field number, 2: step number. */ __('Field %1$d in step %2$d must have a key.', 'passtep-cost-estimator'), fieldIndex + 1, stepIndex + 1));
                 }
 
                 if (ids[field.id]) {
-                    errors.push(sprintf(/* translators: %s: field key. */ __('The key "%s" is used more than once. Use unique keys.', 'step-cost-estimator'), field.id));
+                    errors.push(sprintf(/* translators: %s: field key. */ __('The key "%s" is used more than once. Use unique keys.', 'passtep-cost-estimator'), field.id));
                 }
                 ids[field.id] = true;
 
                 if (!field.label) {
-                    errors.push(sprintf(/* translators: %s: field key. */ __('The field "%s" must have a label.', 'step-cost-estimator'), field.id));
+                    errors.push(sprintf(/* translators: %s: field key. */ __('The field "%s" must have a label.', 'passtep-cost-estimator'), field.id));
                 }
 
                 if (field.type === 'select' && (!Array.isArray(field.options) || field.options.length === 0)) {
-                    errors.push(sprintf(/* translators: %s: field key. */ __('The field "%s" must have at least one option.', 'step-cost-estimator'), field.id));
+                    errors.push(sprintf(/* translators: %s: field key. */ __('The field "%s" must have at least one option.', 'passtep-cost-estimator'), field.id));
                 }
             });
         });
@@ -190,7 +190,7 @@
     }
 
     function renderValidationMessage(container, errors) {
-        var existing = container.querySelector('.stce-admin-error');
+        var existing = container.querySelector('.passtep-admin-error');
         if (existing) {
             existing.remove();
         }
@@ -200,7 +200,7 @@
         }
 
         var errorBox = document.createElement('div');
-        errorBox.className = 'stce-admin-error';
+        errorBox.className = 'passtep-admin-error';
         var list = document.createElement('ul');
         errors.forEach(function (message) {
             var item = document.createElement('li');
@@ -214,7 +214,7 @@
     function createInput(labelText, value, type) {
         type = type || 'text';
         var row = document.createElement('div');
-        row.className = 'stce-admin-field-row';
+        row.className = 'passtep-admin-field-row';
 
         var label = document.createElement('label');
         label.textContent = labelText;
@@ -230,7 +230,7 @@
         }
 
         input.value = value !== undefined ? value : '';
-        input.className = 'stce-admin-control';
+        input.className = 'passtep-admin-control';
         row.appendChild(input);
 
         return { row: row, input: input };
@@ -246,11 +246,11 @@
 
     function buildOptionField(option, stepIndex, fieldIndex, optionIndex, updateConfig) {
         var optionRow = document.createElement('div');
-        optionRow.className = 'stce-admin-sub-field';
+        optionRow.className = 'passtep-admin-sub-field';
 
         var labelInput = document.createElement('input');
         labelInput.type = 'text';
-        labelInput.placeholder = __('Option label', 'step-cost-estimator');
+        labelInput.placeholder = __('Option label', 'passtep-cost-estimator');
         labelInput.value = option.label || '';
         labelInput.addEventListener('input', function () {
             updateConfig(function (config) {
@@ -262,7 +262,7 @@
         priceInput.type = 'number';
         priceInput.min = '0';
         priceInput.step = '0.01';
-        priceInput.placeholder = __('Price', 'step-cost-estimator');
+        priceInput.placeholder = __('Price', 'passtep-cost-estimator');
         priceInput.value = option.price !== undefined ? option.price : 0;
         priceInput.addEventListener('input', function () {
             updateConfig(function (config) {
@@ -270,7 +270,7 @@
             });
         });
 
-        var removeButton = createButton(__('Remove option', 'step-cost-estimator'), 'stce-admin-remove-button');
+        var removeButton = createButton(__('Remove option', 'passtep-cost-estimator'), 'passtep-admin-remove-button');
         removeButton.addEventListener('click', function () {
             updateConfig(function (config) {
                 config.steps[stepIndex].fields[fieldIndex].options.splice(optionIndex, 1);
@@ -286,16 +286,16 @@
 
     function buildField(field, stepIndex, fieldIndex, updateConfig) {
         var fieldCard = document.createElement('div');
-        fieldCard.className = 'stce-admin-card';
+        fieldCard.className = 'passtep-admin-card';
 
         var fieldHeader = document.createElement('div');
-        fieldHeader.className = 'stce-admin-card-header';
+        fieldHeader.className = 'passtep-admin-card-header';
 
         var title = document.createElement('strong');
-        title.textContent = sprintf(/* translators: %d: field number. */ __('Field %d', 'step-cost-estimator'), fieldIndex + 1);
+        title.textContent = sprintf(/* translators: %d: field number. */ __('Field %d', 'passtep-cost-estimator'), fieldIndex + 1);
         fieldHeader.appendChild(title);
 
-        var removeField = createButton(__('Remove field', 'step-cost-estimator'), 'stce-admin-remove-button');
+        var removeField = createButton(__('Remove field', 'passtep-cost-estimator'), 'passtep-admin-remove-button');
         removeField.addEventListener('click', function () {
             updateConfig(function (config) {
                 config.steps[stepIndex].fields.splice(fieldIndex, 1);
@@ -304,8 +304,8 @@
         fieldHeader.appendChild(removeField);
         fieldCard.appendChild(fieldHeader);
 
-        var idInput = createInput(__('Field key', 'step-cost-estimator'), field.id || '');
-        idInput.input.placeholder = __('e.g. service_type', 'step-cost-estimator');
+        var idInput = createInput(__('Field key', 'passtep-cost-estimator'), field.id || '');
+        idInput.input.placeholder = __('e.g. service_type', 'passtep-cost-estimator');
         idInput.input.addEventListener('input', function () {
             updateConfig(function (config) {
                 config.steps[stepIndex].fields[fieldIndex].id = idInput.input.value;
@@ -313,7 +313,7 @@
         });
         fieldCard.appendChild(idInput.row);
 
-        var labelInput = createInput(__('Label', 'step-cost-estimator'), field.label || '');
+        var labelInput = createInput(__('Label', 'passtep-cost-estimator'), field.label || '');
         labelInput.input.addEventListener('input', function () {
             updateConfig(function (config) {
                 config.steps[stepIndex].fields[fieldIndex].label = labelInput.input.value;
@@ -321,9 +321,9 @@
         });
         fieldCard.appendChild(labelInput.row);
 
-        var typeRow = createInput(__('Field type', 'step-cost-estimator'), field.type || 'select');
+        var typeRow = createInput(__('Field type', 'passtep-cost-estimator'), field.type || 'select');
         var typeSelect = document.createElement('select');
-        typeSelect.className = 'stce-admin-control';
+        typeSelect.className = 'passtep-admin-control';
         ['select', 'checkbox', 'number'].forEach(function (type) {
             var optionElement = document.createElement('option');
             optionElement.value = type;
@@ -336,7 +336,7 @@
                 config.steps[stepIndex].fields[fieldIndex].type = typeSelect.value;
                 if (typeSelect.value === 'select' && !Array.isArray(config.steps[stepIndex].fields[fieldIndex].options)) {
                     config.steps[stepIndex].fields[fieldIndex].options = [
-                        { label: __('Option 1', 'step-cost-estimator'), price: 0 },
+                        { label: __('Option 1', 'passtep-cost-estimator'), price: 0 },
                     ];
                 }
                 if (typeSelect.value !== 'select') {
@@ -347,7 +347,7 @@
         typeRow.row.querySelector('input').replaceWith(typeSelect);
         fieldCard.appendChild(typeRow.row);
 
-        var priceRow = createInput(__('Price', 'step-cost-estimator'), field.price !== undefined ? field.price : 0, 'number');
+        var priceRow = createInput(__('Price', 'passtep-cost-estimator'), field.price !== undefined ? field.price : 0, 'number');
         priceRow.input.min = '0';
         priceRow.input.step = '0.01';
         priceRow.input.addEventListener('input', function () {
@@ -358,23 +358,23 @@
         fieldCard.appendChild(priceRow.row);
 
         var optionsContainer = document.createElement('div');
-        optionsContainer.className = 'stce-admin-options';
+        optionsContainer.className = 'passtep-admin-options';
 
         if (field.type === 'select') {
             var optionsTitle = document.createElement('div');
-            optionsTitle.className = 'stce-admin-subtitle';
-            optionsTitle.textContent = __('Dropdown options', 'step-cost-estimator');
+            optionsTitle.className = 'passtep-admin-subtitle';
+            optionsTitle.textContent = __('Dropdown options', 'passtep-cost-estimator');
             optionsContainer.appendChild(optionsTitle);
 
             (field.options || []).forEach(function (option, optionIndex) {
                 optionsContainer.appendChild(buildOptionField(option, stepIndex, fieldIndex, optionIndex, updateConfig));
             });
 
-            var addOption = createButton(__('Add option', 'step-cost-estimator'), 'stce-admin-add-button');
+            var addOption = createButton(__('Add option', 'passtep-cost-estimator'), 'passtep-admin-add-button');
             addOption.addEventListener('click', function () {
                 updateConfig(function (config) {
                     config.steps[stepIndex].fields[fieldIndex].options = config.steps[stepIndex].fields[fieldIndex].options || [];
-                    config.steps[stepIndex].fields[fieldIndex].options.push({ label: __('New option', 'step-cost-estimator'), price: 0 });
+                    config.steps[stepIndex].fields[fieldIndex].options.push({ label: __('New option', 'passtep-cost-estimator'), price: 0 });
                 });
             });
             optionsContainer.appendChild(addOption);
@@ -389,16 +389,16 @@
 
     function buildStep(step, stepIndex, updateConfig) {
         var stepCard = document.createElement('div');
-        stepCard.className = 'stce-admin-card';
+        stepCard.className = 'passtep-admin-card';
 
         var stepHeader = document.createElement('div');
-        stepHeader.className = 'stce-admin-card-header';
+        stepHeader.className = 'passtep-admin-card-header';
 
         var title = document.createElement('strong');
-        title.textContent = sprintf(/* translators: %d: step number. */ __('Step %d', 'step-cost-estimator'), stepIndex + 1);
+        title.textContent = sprintf(/* translators: %d: step number. */ __('Step %d', 'passtep-cost-estimator'), stepIndex + 1);
         stepHeader.appendChild(title);
 
-        var removeStep = createButton(__('Remove step', 'step-cost-estimator'), 'stce-admin-remove-button');
+        var removeStep = createButton(__('Remove step', 'passtep-cost-estimator'), 'passtep-admin-remove-button');
         removeStep.addEventListener('click', function () {
             updateConfig(function (config) {
                 config.steps.splice(stepIndex, 1);
@@ -407,7 +407,7 @@
         stepHeader.appendChild(removeStep);
         stepCard.appendChild(stepHeader);
 
-        var titleRow = createInput(__('Step title', 'step-cost-estimator'), step.title || '');
+        var titleRow = createInput(__('Step title', 'passtep-cost-estimator'), step.title || '');
         titleRow.input.addEventListener('input', function () {
             updateConfig(function (config) {
                 config.steps[stepIndex].title = titleRow.input.value;
@@ -416,20 +416,20 @@
         stepCard.appendChild(titleRow.row);
 
         var fieldsContainer = document.createElement('div');
-        fieldsContainer.className = 'stce-admin-fields';
+        fieldsContainer.className = 'passtep-admin-fields';
         (step.fields || []).forEach(function (field, fieldIndex) {
             fieldsContainer.appendChild(buildField(field, stepIndex, fieldIndex, updateConfig));
         });
 
-        var addField = createButton(__('Add field', 'step-cost-estimator'), 'stce-admin-add-button');
+        var addField = createButton(__('Add field', 'passtep-cost-estimator'), 'passtep-admin-add-button');
         addField.addEventListener('click', function () {
             updateConfig(function (config) {
                 config.steps[stepIndex].fields = config.steps[stepIndex].fields || [];
                 config.steps[stepIndex].fields.push({
                     id: 'new_field_' + (config.steps[stepIndex].fields.length + 1),
-                    label: __('New field', 'step-cost-estimator'),
+                    label: __('New field', 'passtep-cost-estimator'),
                     type: 'select',
-                    options: [{ label: __('Option 1', 'step-cost-estimator'), price: 0 }],
+                    options: [{ label: __('Option 1', 'passtep-cost-estimator'), price: 0 }],
                     price: 0,
                 });
             });
@@ -442,18 +442,18 @@
     }
 
     function initTabs(editor) {
-        var tabs = editor.querySelectorAll('.stce-admin-tab');
-        var panels = editor.querySelectorAll('.stce-admin-panel');
+        var tabs = editor.querySelectorAll('.passtep-admin-tab');
+        var panels = editor.querySelectorAll('.passtep-admin-panel');
 
         tabs.forEach(function (tab) {
             tab.addEventListener('click', function (event) {
                 event.preventDefault();
                 var target = tab.getAttribute('data-panel');
                 tabs.forEach(function (item) {
-                    item.classList.toggle('stce-admin-tab-active', item === tab);
+                    item.classList.toggle('passtep-admin-tab-active', item === tab);
                 });
                 panels.forEach(function (panel) {
-                    panel.classList.toggle('stce-admin-panel-active', panel.getAttribute('data-panel') === target);
+                    panel.classList.toggle('passtep-admin-panel-active', panel.getAttribute('data-panel') === target);
                 });
             });
         });
@@ -463,12 +463,12 @@
     // Si están vacíos, deja los textos de ejemplo que trae la plantilla.
     function syncPreviewTexts(previewBox, config) {
         if (!previewBox) return;
-        [['.stce-preview-title', config.title], ['.stce-preview-text', config.description]].forEach(function (pair) {
+        [['.passtep-preview-title', config.title], ['.passtep-preview-text', config.description]].forEach(function (pair) {
             var node = previewBox.querySelector(pair[0]);
             if (!node) return;
-            if (node.dataset.stceDefault === undefined) node.dataset.stceDefault = node.textContent;
+            if (node.dataset.passtepDefault === undefined) node.dataset.passtepDefault = node.textContent;
             var text = typeof pair[1] === 'string' ? pair[1].trim() : '';
-            node.textContent = text || node.dataset.stceDefault;
+            node.textContent = text || node.dataset.passtepDefault;
         });
     }
 
@@ -490,11 +490,11 @@
             previewBox.style.border = borderWidth + 'px ' + s.container_border_style + ' ' + s.container_border_color;
         }
 
-        var previewTitle = previewBox.querySelector('.stce-preview-title');
-        var previewText = previewBox.querySelector('.stce-preview-text');
-        var previewButton = previewBox.querySelector('.stce-preview-button');
-        var previewField = previewBox.querySelector('.stce-preview-field');
-        var previewFieldLabel = previewBox.querySelector('.stce-preview-field-label');
+        var previewTitle = previewBox.querySelector('.passtep-preview-title');
+        var previewText = previewBox.querySelector('.passtep-preview-text');
+        var previewButton = previewBox.querySelector('.passtep-preview-button');
+        var previewField = previewBox.querySelector('.passtep-preview-field');
+        var previewFieldLabel = previewBox.querySelector('.passtep-preview-field-label');
 
         if (previewTitle) {
             previewTitle.style.fontFamily = s.title_font_family;
@@ -549,14 +549,14 @@
     }
 
     function renderEditor(container, config, textarea) {
-        var titleInput = container.querySelector('#stce-title');
-        var descriptionInput = container.querySelector('#stce-description');
-        var currencyInput = container.querySelector('#stce-currency');
-        var stepsContainer = container.querySelector('#stce-steps');
-        var addStepButton = container.querySelector('#stce-add-step');
-        var stylePreset = container.querySelector('#stce-style-preset');
-        var applyPresetButton = container.querySelector('#stce-apply-preset');
-        var previewBox = container.querySelector('.stce-admin-preview-box');
+        var titleInput = container.querySelector('#passtep-title');
+        var descriptionInput = container.querySelector('#passtep-description');
+        var currencyInput = container.querySelector('#passtep-currency');
+        var stepsContainer = container.querySelector('#passtep-steps');
+        var addStepButton = container.querySelector('#passtep-add-step');
+        var stylePreset = container.querySelector('#passtep-style-preset');
+        var applyPresetButton = container.querySelector('#passtep-apply-preset');
+        var previewBox = container.querySelector('.passtep-admin-preview-box');
 
         config.styles = $.extend({}, DEFAULT_STYLES, config.styles || {});
 
@@ -669,13 +669,13 @@
             updateConfigState(function (nextConfig) {
                 nextConfig.steps = nextConfig.steps || [];
                 nextConfig.steps.push({
-                    title: __('New step', 'step-cost-estimator'),
+                    title: __('New step', 'passtep-cost-estimator'),
                     fields: [
                         {
                             id: 'new_field_1',
-                            label: __('New field', 'step-cost-estimator'),
+                            label: __('New field', 'passtep-cost-estimator'),
                             type: 'select',
-                            options: [{ label: __('Option 1', 'step-cost-estimator'), price: 0 }],
+                            options: [{ label: __('Option 1', 'passtep-cost-estimator'), price: 0 }],
                             price: 0,
                         },
                     ],
@@ -699,8 +699,8 @@
     }
 
     $(function () {
-        var editor = document.getElementById('stce-config-editor');
-        var textarea = document.getElementById('stce_calculator_json');
+        var editor = document.getElementById('passtep-config-editor');
+        var textarea = document.getElementById('passtep_calculator_json');
 
         if (!editor || !textarea) {
             return;
@@ -718,7 +718,7 @@
                 if (errors.length > 0) {
                     event.preventDefault();
                     renderValidationMessage(editor, errors);
-                    alert(__('Please fix the calculator errors before saving.', 'step-cost-estimator'));
+                    alert(__('Please fix the calculator errors before saving.', 'passtep-cost-estimator'));
                 }
             });
         }

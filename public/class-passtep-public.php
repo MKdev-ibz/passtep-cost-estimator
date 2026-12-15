@@ -4,8 +4,9 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-class STCE_Public {
-    const OPTION_KEY = 'stce_settings';
+class Passtep_Public {
+    const OPTION_KEY = 'passtep_settings';
+    const SHORTCODE  = 'passtep-cost-estimator';
 
     private $settings;
 
@@ -13,7 +14,7 @@ class STCE_Public {
         $this->settings = get_option( self::OPTION_KEY, array( 'calculator_json' => $this->get_default_json() ) );
 
         add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_assets' ) );
-        add_shortcode( 'step-cost-estimator', array( $this, 'render_shortcode' ) );
+        add_shortcode( self::SHORTCODE, array( $this, 'render_shortcode' ) );
     }
 
     /**
@@ -23,11 +24,11 @@ class STCE_Public {
      * En otros sitios (widgets, plantillas) los encola render_shortcode() al pintarse.
      */
     public function enqueue_assets() {
-        wp_register_style( 'stce-style', STCE_URL . 'assets/css/stce.css', array(), STCE_VERSION );
-        wp_register_script( 'stce-script', STCE_URL . 'assets/js/stce.js', array(), STCE_VERSION, true );
+        wp_register_style( 'passtep-style', PASSTEP_URL . 'assets/css/passtep.css', array(), PASSTEP_VERSION );
+        wp_register_script( 'passtep-script', PASSTEP_URL . 'assets/js/passtep.js', array(), PASSTEP_VERSION, true );
 
         $post = get_post();
-        if ( is_singular() && $post instanceof WP_Post && has_shortcode( $post->post_content, 'step-cost-estimator' ) ) {
+        if ( is_singular() && $post instanceof WP_Post && has_shortcode( $post->post_content, self::SHORTCODE ) ) {
             $this->enqueue_for_calculator();
         }
     }
@@ -36,28 +37,28 @@ class STCE_Public {
      * Encola CSS y JS del simulador y le pasa textos, idioma y moneda (una sola vez).
      */
     private function enqueue_for_calculator() {
-        wp_enqueue_style( 'stce-style' );
-        wp_enqueue_script( 'stce-script' );
+        wp_enqueue_style( 'passtep-style' );
+        wp_enqueue_script( 'passtep-script' );
 
-        if ( wp_scripts()->get_data( 'stce-script', 'data' ) ) {
+        if ( wp_scripts()->get_data( 'passtep-script', 'data' ) ) {
             return;
         }
 
         $config = $this->get_calculator_config_array();
         wp_localize_script(
-            'stce-script',
-            'stceData',
+            'passtep-script',
+            'passtepData',
             array(
                 'locale'   => str_replace( '_', '-', determine_locale() ),
                 'currency' => isset( $config['currency'] ) ? (string) $config['currency'] : 'EUR',
                 'i18n'     => array(
-                    'invalidConfig' => __( 'The calculator settings are not valid.', 'step-cost-estimator' ),
-                    'previous'      => __( 'Previous', 'step-cost-estimator' ),
-                    'next'          => __( 'Next', 'step-cost-estimator' ),
-                    'finish'        => __( 'Finish', 'step-cost-estimator' ),
+                    'invalidConfig' => __( 'The calculator settings are not valid.', 'passtep-cost-estimator' ),
+                    'previous'      => __( 'Previous', 'passtep-cost-estimator' ),
+                    'next'          => __( 'Next', 'passtep-cost-estimator' ),
+                    'finish'        => __( 'Finish', 'passtep-cost-estimator' ),
                     /* translators: 1: current step, 2: total steps. */
-                    'stepOf'        => __( 'Step %1$d of %2$d', 'step-cost-estimator' ),
-                    'totalNote'     => __( 'Total calculated from your selections.', 'step-cost-estimator' ),
+                    'stepOf'        => __( 'Step %1$d of %2$d', 'passtep-cost-estimator' ),
+                    'totalNote'     => __( 'Total calculated from your selections.', 'passtep-cost-estimator' ),
                 ),
             )
         );
@@ -66,8 +67,8 @@ class STCE_Public {
     public function render_shortcode( $atts = array() ) {
         $this->enqueue_for_calculator();
         $config = $this->get_calculator_config_array();
-        $title = isset( $config['title'] ) ? $config['title'] : __( 'Cost estimator', 'step-cost-estimator' );
-        $description = isset( $config['description'] ) ? $config['description'] : __( 'Choose your services and get an instant estimate.', 'step-cost-estimator' );
+        $title = isset( $config['title'] ) ? $config['title'] : __( 'Cost estimator', 'passtep-cost-estimator' );
+        $description = isset( $config['description'] ) ? $config['description'] : __( 'Choose your services and get an instant estimate.', 'passtep-cost-estimator' );
         $styles = isset( $config['styles'] ) && is_array( $config['styles'] ) ? $config['styles'] : array();
 
         $style_map = $this->build_style_map( $styles );
@@ -78,17 +79,17 @@ class STCE_Public {
 
         ob_start();
         ?>
-        <div class="stce-calculator" data-config="<?php echo esc_attr( wp_json_encode( $config ) ); ?>" style="<?php echo esc_attr( $style_string ); ?>">
-            <div class="stce-header">
+        <div class="passtep-calculator" data-config="<?php echo esc_attr( wp_json_encode( $config ) ); ?>" style="<?php echo esc_attr( $style_string ); ?>">
+            <div class="passtep-header">
                 <h2><?php echo esc_html( $title ); ?></h2>
-                <p class="stce-description"><?php echo esc_html( $description ); ?></p>
+                <p class="passtep-description"><?php echo esc_html( $description ); ?></p>
             </div>
-            <div class="stce-form"></div>
-            <div class="stce-step-actions"></div>
-            <div class="stce-total">
-                <?php esc_html_e( 'Estimated total:', 'step-cost-estimator' ); ?> <span class="stce-total-value">0</span>
+            <div class="passtep-form"></div>
+            <div class="passtep-step-actions"></div>
+            <div class="passtep-total">
+                <?php esc_html_e( 'Estimated total:', 'passtep-cost-estimator' ); ?> <span class="passtep-total-value">0</span>
             </div>
-            <div class="stce-results"></div>
+            <div class="passtep-results"></div>
         </div>
         <?php
         return ob_get_clean();
@@ -109,33 +110,33 @@ class STCE_Public {
         $scheme = $this->scheme_for( $styles['field_background_color'] ?? '#ffffff' );
 
         return array(
-            '--stce-title-font-family'    => $styles['title_font_family'] ?? "'Inter', sans-serif",
-            '--stce-title-font-size'      => ( $styles['title_font_size'] ?? 28 ) . 'px',
-            '--stce-title-font-weight'    => $styles['title_font_weight'] ?? '700',
-            '--stce-title-align'          => $styles['title_align'] ?? 'left',
-            '--stce-body-font-family'     => $styles['body_font_family'] ?? "'Inter', sans-serif",
-            '--stce-body-font-size'       => ( $styles['body_font_size'] ?? 16 ) . 'px',
-            '--stce-title-color'          => $styles['title_color'] ?? '#1a73e8',
-            '--stce-body-color'           => $styles['body_color'] ?? '#374151',
-            '--stce-primary-color'        => $styles['primary_color'] ?? '#1a73e8',
-            '--stce-accent-color'         => $styles['accent_color'] ?? '#ff8c00',
-            '--stce-background-color'     => $styles['background_color'] ?? '#ffffff',
-            '--stce-button-color'         => $styles['button_color'] ?? '#1a73e8',
-            '--stce-button-text-color'    => $styles['button_text_color'] ?? '#ffffff',
-            '--stce-button-hover-color'   => $styles['button_hover_color'] ?? '#1557b0',
-            '--stce-button-radius'        => ( $styles['button_radius'] ?? 12 ) . 'px',
-            '--stce-container-radius'     => ( $styles['container_radius'] ?? 18 ) . 'px',
-            '--stce-container-padding'    => ( $styles['container_padding'] ?? 32 ) . 'px',
-            '--stce-container-max-width'  => ( $styles['container_max_width'] ?? 780 ) . 'px',
-            '--stce-container-shadow'     => $shadow_value,
-            '--stce-container-border-color' => $styles['container_border_color'] ?? '#e5e7eb',
-            '--stce-container-border-width' => ( $styles['container_border_width'] ?? 0 ) . 'px',
-            '--stce-container-border-style' => $styles['container_border_style'] ?? 'solid',
-            '--stce-field-background-color' => $styles['field_background_color'] ?? '#ffffff',
-            '--stce-field-border-color'   => $styles['field_border_color'] ?? '#d1d5db',
-            '--stce-field-text-color'     => $styles['field_text_color'] ?? '#111827',
-            '--stce-field-radius'         => ( $styles['field_radius'] ?? 12 ) . 'px',
-            '--stce-color-scheme'         => $scheme,
+            '--passtep-title-font-family'    => $styles['title_font_family'] ?? "'Inter', sans-serif",
+            '--passtep-title-font-size'      => ( $styles['title_font_size'] ?? 28 ) . 'px',
+            '--passtep-title-font-weight'    => $styles['title_font_weight'] ?? '700',
+            '--passtep-title-align'          => $styles['title_align'] ?? 'left',
+            '--passtep-body-font-family'     => $styles['body_font_family'] ?? "'Inter', sans-serif",
+            '--passtep-body-font-size'       => ( $styles['body_font_size'] ?? 16 ) . 'px',
+            '--passtep-title-color'          => $styles['title_color'] ?? '#1a73e8',
+            '--passtep-body-color'           => $styles['body_color'] ?? '#374151',
+            '--passtep-primary-color'        => $styles['primary_color'] ?? '#1a73e8',
+            '--passtep-accent-color'         => $styles['accent_color'] ?? '#ff8c00',
+            '--passtep-background-color'     => $styles['background_color'] ?? '#ffffff',
+            '--passtep-button-color'         => $styles['button_color'] ?? '#1a73e8',
+            '--passtep-button-text-color'    => $styles['button_text_color'] ?? '#ffffff',
+            '--passtep-button-hover-color'   => $styles['button_hover_color'] ?? '#1557b0',
+            '--passtep-button-radius'        => ( $styles['button_radius'] ?? 12 ) . 'px',
+            '--passtep-container-radius'     => ( $styles['container_radius'] ?? 18 ) . 'px',
+            '--passtep-container-padding'    => ( $styles['container_padding'] ?? 32 ) . 'px',
+            '--passtep-container-max-width'  => ( $styles['container_max_width'] ?? 780 ) . 'px',
+            '--passtep-container-shadow'     => $shadow_value,
+            '--passtep-container-border-color' => $styles['container_border_color'] ?? '#e5e7eb',
+            '--passtep-container-border-width' => ( $styles['container_border_width'] ?? 0 ) . 'px',
+            '--passtep-container-border-style' => $styles['container_border_style'] ?? 'solid',
+            '--passtep-field-background-color' => $styles['field_background_color'] ?? '#ffffff',
+            '--passtep-field-border-color'   => $styles['field_border_color'] ?? '#d1d5db',
+            '--passtep-field-text-color'     => $styles['field_text_color'] ?? '#111827',
+            '--passtep-field-radius'         => ( $styles['field_radius'] ?? 12 ) . 'px',
+            '--passtep-color-scheme'         => $scheme,
         );
     }
 
@@ -200,47 +201,47 @@ class STCE_Public {
 
     private function get_default_json() {
         $default = array(
-            'title'       => __( 'Cost estimator', 'step-cost-estimator' ),
-            'description' => __( 'Choose the options you need and get an instant estimate.', 'step-cost-estimator' ),
+            'title'       => __( 'Cost estimator', 'passtep-cost-estimator' ),
+            'description' => __( 'Choose the options you need and get an instant estimate.', 'passtep-cost-estimator' ),
             'styles'      => $this->get_default_styles(),
             'steps'       => array(
                 array(
-                    'title'  => __( 'Project type', 'step-cost-estimator' ),
+                    'title'  => __( 'Project type', 'passtep-cost-estimator' ),
                     'fields' => array(
                         array(
                             'id'      => 'service_type',
-                            'label'   => __( 'Service type', 'step-cost-estimator' ),
+                            'label'   => __( 'Service type', 'passtep-cost-estimator' ),
                             'type'    => 'select',
                             'options' => array(
-                                array( 'label' => __( 'Corporate blog', 'step-cost-estimator' ), 'price' => 380 ),
-                                array( 'label' => __( 'Landing page', 'step-cost-estimator' ), 'price' => 250 ),
-                                array( 'label' => __( 'Online store', 'step-cost-estimator' ), 'price' => 950 ),
+                                array( 'label' => __( 'Corporate blog', 'passtep-cost-estimator' ), 'price' => 380 ),
+                                array( 'label' => __( 'Landing page', 'passtep-cost-estimator' ), 'price' => 250 ),
+                                array( 'label' => __( 'Online store', 'passtep-cost-estimator' ), 'price' => 950 ),
                             ),
                         ),
                         array(
                             'id'      => 'page_count',
-                            'label'   => __( 'Number of pages', 'step-cost-estimator' ),
+                            'label'   => __( 'Number of pages', 'passtep-cost-estimator' ),
                             'type'    => 'select',
                             'options' => array(
-                                array( 'label' => __( '1-3 pages', 'step-cost-estimator' ), 'price' => 0 ),
-                                array( 'label' => __( '4-7 pages', 'step-cost-estimator' ), 'price' => 220 ),
-                                array( 'label' => __( '8+ pages', 'step-cost-estimator' ), 'price' => 420 ),
+                                array( 'label' => __( '1-3 pages', 'passtep-cost-estimator' ), 'price' => 0 ),
+                                array( 'label' => __( '4-7 pages', 'passtep-cost-estimator' ), 'price' => 220 ),
+                                array( 'label' => __( '8+ pages', 'passtep-cost-estimator' ), 'price' => 420 ),
                             ),
                         ),
                     ),
                 ),
                 array(
-                    'title'  => __( 'Extras', 'step-cost-estimator' ),
+                    'title'  => __( 'Extras', 'passtep-cost-estimator' ),
                     'fields' => array(
                         array(
                             'id'    => 'seo',
-                            'label' => __( 'SEO optimization', 'step-cost-estimator' ),
+                            'label' => __( 'SEO optimization', 'passtep-cost-estimator' ),
                             'type'  => 'checkbox',
                             'price' => 180,
                         ),
                         array(
                             'id'    => 'support',
-                            'label' => __( 'Monthly support', 'step-cost-estimator' ),
+                            'label' => __( 'Monthly support', 'passtep-cost-estimator' ),
                             'type'  => 'checkbox',
                             'price' => 120,
                         ),

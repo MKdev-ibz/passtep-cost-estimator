@@ -1,15 +1,15 @@
-.stce-admin textarea.stce-admin-textarea {
+.passtep-admin textarea.passtep-admin-textarea {
     font-family: inherit;
     min-height: 80px;
     width: 100%;
     box-sizing: border-box;
 }
 
-.stce-admin h1 {
+.passtep-admin h1 {
     margin-bottom: 1rem;
 }
 
-.stce-admin pre {
+.passtep-admin pre {
     background: #f9f9f9;
     border: 1px solid #ddd;
     padding: 1rem;
@@ -17,7 +17,7 @@
     border-radius: 8px;
 }
 
-#stce-config-editor {
+#passtep-config-editor {
     margin: 1rem 0;
     padding: 1.25rem;
     background: #ffffff;
@@ -26,13 +26,13 @@
     box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
 }
 
-#stce-config-editor .nav-tab-wrapper {
+#passtep-config-editor .nav-tab-wrapper {
     margin-bottom: 1rem;
     padding: 0;
     border-bottom: 1px solid #d7dde5;
 }
 
-#stce-config-editor .nav-tab {
+#passtep-config-editor .nav-tab {
     border: 1px solid transparent;
     margin-right: 0.25rem;
     padding: 0.75rem 1.2rem;
@@ -43,28 +43,28 @@
     transition: all 0.15s ease;
 }
 
-#stce-config-editor .nav-tab:hover {
+#passtep-config-editor .nav-tab:hover {
     background: #eef3f9;
     color: #111827;
 }
 
-#stce-config-editor .nav-tab.stce-admin-tab-active,
-#stce-config-editor .nav-tab.nav-tab-active {
+#passtep-config-editor .nav-tab.passtep-admin-tab-active,
+#passtep-config-editor .nav-tab.nav-tab-active {
     background: #ffffff;
     border-color: #d7dde5 #d7dde5 transparent;
     color: #1a73e8;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
 }
 
-.stce-admin-panel {
+.passtep-admin-panel {
     display: none;
 }
 
-.stce-admin-panel-active {
+.passtep-admin-panel-active {
     display: block;
 }
 
-.stce-admin-error {
+.passtep-admin-error {
     background: #fff3f2;
     border: 1px solid #f6c7c1;
     padding: 1rem;
@@ -72,18 +72,18 @@
     border-radius: 8px;
 }
 
-.stce-admin-error ul {
+.passtep-admin-error ul {
     margin: 0;
     padding-left: 1.25rem;
 }
 
-.stce-admin-header,
-.stce-admin-fields,
-.stce-admin-options {
+.passtep-admin-header,
+.passtep-admin-fields,
+.passtep-admin-options {
     margin-bottom: 1rem;
 }
 
-.stce-admin-field-row {
+.passtep-admin-field-row {
     display: grid;
     grid-template-columns: 220px 1fr;
     gap: 1rem;
@@ -91,13 +91,13 @@
     margin-bottom: 0.85rem;
 }
 
-.stce-admin-field-row label {
+.passtep-admin-field-row label {
     font-weight: 600;
     color: #111827;
     font-size: 0.92rem;
 }
 
-.stce-admin-control {
+.passtep-admin-control {
     width: 100%;
     padding: 0.55rem 0.75rem;
     border: 1px solid #d1d5db;
@@ -108,47 +108,47 @@
     box-sizing: border-box;
 }
 
-.stce-admin-control:focus {
+.passtep-admin-control:focus {
     outline: none;
     border-color: #1a73e8;
     box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.12);
 }
 
-.stce-admin-inline {
+.passtep-admin-inline {
     display: flex;
     gap: 0.5rem;
     align-items: center;
 }
 
-.stce-admin-inline .stce-admin-control {
+.passtep-admin-inline .passtep-admin-control {
     max-width: 260px;
 }
 
 /* wp-color-picker — dejar respirar dentro de la rejilla del admin */
-.stce-admin-field-row .wp-picker-container {
+.passtep-admin-field-row .wp-picker-container {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
 }
 
-.stce-admin-field-row .wp-picker-container .wp-color-result.button {
+.passtep-admin-field-row .wp-picker-container .wp-color-result.button {
     margin: 0;
     height: 34px;
     min-height: 34px;
 }
 
-.stce-admin-field-row .wp-picker-input-wrap {
+.passtep-admin-field-row .wp-picker-input-wrap {
     display: inline-flex;
     gap: 0.35rem;
     align-items: center;
 }
 
-.stce-admin-field-row .wp-picker-input-wrap input[type="text"].wp-color-picker {
+.passtep-admin-field-row .wp-picker-input-wrap input[type="text"].wp-color-picker {
     font-family: monospace;
     width: 95px;
 }
 
-.stce-admin-card {
+.passtep-admin-card {
     border: 1px solid #e1e8f0;
     border-radius: 12px;
     padding: 1.5rem;
@@ -156,7 +156,7 @@
     margin-bottom: 1rem;
 }
 
-.stce-admin-card h3 {
+.passtep-admin-card h3 {
     margin-top: 0;
     margin-bottom: 1rem;
     font-size: 1rem;
@@ -165,21 +165,21 @@
     border-bottom: 1px solid #e2e8f0;
 }
 
-.stce-admin-card-header {
+.passtep-admin-card-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-bottom: 1rem;
 }
 
-.stce-admin-appearance-grid {
+.passtep-admin-appearance-grid {
     display: grid;
     grid-template-columns: 1.4fr 0.9fr;
     gap: 1.5rem;
     align-items: start;
 }
 
-.stce-admin-appearance-preview {
+.passtep-admin-appearance-preview {
     border: 1px solid #e1e8f0;
     border-radius: 12px;
     background: #ffffff;
@@ -188,12 +188,12 @@
     top: 40px;
 }
 
-.stce-admin-appearance-preview h3 {
+.passtep-admin-appearance-preview h3 {
     margin-top: 0;
     margin-bottom: 1rem;
 }
 
-.stce-admin-preview-box {
+.passtep-admin-preview-box {
     min-height: 220px;
     border: 1px solid #d1d5db;
     border-radius: 12px;
@@ -205,17 +205,17 @@
     transition: all 0.15s ease;
 }
 
-.stce-admin-preview-box strong {
+.passtep-admin-preview-box strong {
     display: block;
     font-size: 1rem;
 }
 
-.stce-preview-button {
+.passtep-preview-button {
     align-self: flex-start;
     transition: background 0.15s ease;
 }
 
-.stce-admin-sub-field {
+.passtep-admin-sub-field {
     display: grid;
     grid-template-columns: 1fr 120px auto;
     gap: 0.75rem;
@@ -223,28 +223,28 @@
     margin-bottom: 0.75rem;
 }
 
-.stce-admin-subtitle {
+.passtep-admin-subtitle {
     font-size: 0.95rem;
     margin-bottom: 0.5rem;
     font-weight: 600;
 }
 
-.stce-admin-add-button,
-.stce-admin-remove-button {
+.passtep-admin-add-button,
+.passtep-admin-remove-button {
     align-self: flex-end;
 }
 
 @media (max-width: 1100px) {
-    .stce-admin-appearance-grid {
+    .passtep-admin-appearance-grid {
         grid-template-columns: 1fr;
     }
-    .stce-admin-appearance-preview {
+    .passtep-admin-appearance-preview {
         position: static;
     }
 }
 
 @media (max-width: 680px) {
-    .stce-admin-field-row {
+    .passtep-admin-field-row {
         grid-template-columns: 1fr;
         gap: 0.35rem;
     }
