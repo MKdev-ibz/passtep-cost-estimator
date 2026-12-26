@@ -95,6 +95,7 @@ Yes. Choose the currency in the Content tab of the editor; the euro is the defau
 * Fixed: totals with cents were rounded to whole units. Now 12.50 is shown as 12.50.
 * Fixed: the total was not shown when a field key started with a number.
 * Accessibility: screen readers announce the total when it appears or changes.
+* Spanish translation revised.
 
 = 1.3.0 - 2026-12-15 =
 * The plugin is now called Passtep – Cost Estimator.

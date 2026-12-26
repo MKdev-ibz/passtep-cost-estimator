@@ -27,7 +27,7 @@ msgstr ""
 #. Description of the plugin
 #: passtep-cost-estimator.php:5
 msgid "Multi-step cost calculator. Configure steps, fields (dropdown, checkbox, number) with prices and complete style controls from the admin. Embed with the [passtep-cost-estimator] shortcode."
-msgstr "Calculadora de costes por pasos. Configura los pasos, los campos (desplegable, casilla, número) con sus precios y todo el estilo desde el panel. Se inserta con el shortcode [passtep-cost-estimator]."
+msgstr "Calculadora de precios por pasos. Configura los pasos, los campos (desplegable, casilla, número) con sus precios y todo el estilo desde el panel. Se inserta con el shortcode [passtep-cost-estimator]."
 
 #. Author of the plugin
 #: passtep-cost-estimator.php:9
@@ -46,7 +46,7 @@ msgstr ""
 
 #: admin/class-passtep-admin.php:52
 msgid "The calculator settings are not valid. The last valid settings will be kept."
-msgstr "La configuración del simulador no es válida. Se conservará la última configuración válida."
+msgstr "Los ajustes de la calculadora no son válidos. Se conservarán los últimos ajustes válidos."
 
 #. translators: %d is the step number (fallback label when the user leaves the title empty).
 #. translators: %d: step number.
@@ -65,7 +65,7 @@ msgstr "Opción 1"
 
 #: admin/class-passtep-admin.php:200
 msgid "Set up the cost calculator and customize the options your visitors can choose."
-msgstr "Configura el simulador de costos y personaliza los elementos que los usuarios podrán seleccionar."
+msgstr "Configura la calculadora de precios y personaliza las opciones que podrán elegir tus visitantes."
 
 #: admin/class-passtep-admin.php:206
 msgid "Shortcode quick start"
@@ -73,7 +73,7 @@ msgstr "Uso rápido del shortcode"
 
 #: admin/class-passtep-admin.php:207
 msgid "Add this shortcode to any page or post:"
-msgstr "Agrega el siguiente shortcode en cualquier página o entrada:"
+msgstr "Añade este shortcode a cualquier página o entrada:"
 
 #: admin/class-passtep-admin.php:220
 msgid "Euro (€)"
@@ -117,11 +117,11 @@ msgstr "Estilos"
 
 #: admin/class-passtep-admin.php:291
 msgid "Set up the options your visitors will see in each step of the calculator."
-msgstr "Configura las opciones que mostrarán los usuarios en cada paso del simulador."
+msgstr "Configura las opciones que verán tus visitantes en cada paso de la calculadora."
 
 #: admin/class-passtep-admin.php:294
 msgid "Calculator title"
-msgstr "Título del simulador"
+msgstr "Título de la calculadora"
 
 #: admin/class-passtep-admin.php:298
 msgid "Description"
@@ -158,19 +158,19 @@ msgstr "Pedir presupuesto"
 
 #: admin/class-passtep-admin.php:329
 msgid "Add step"
-msgstr "Agregar paso"
+msgstr "Añadir paso"
 
 #: admin/class-passtep-admin.php:334
 msgid "Customize the calculator styles to match your site."
-msgstr "Personaliza los estilos del simulador para que encaje con tu web."
+msgstr "Personaliza los estilos de la calculadora para que encajen con tu web."
 
 #: admin/class-passtep-admin.php:337
 msgid "Presets"
-msgstr "Presets"
+msgstr "Estilos predefinidos"
 
 #: admin/class-passtep-admin.php:339
 msgid "Choose a preset"
-msgstr "Elegir preset"
+msgstr "Elige un estilo predefinido"
 
 #: admin/class-passtep-admin.php:342
 msgid "— Choose one —"
@@ -178,7 +178,7 @@ msgstr "— Elige uno —"
 
 #: admin/class-passtep-admin.php:343
 msgid "Default"
-msgstr "Predeterminado"
+msgstr "Por defecto"
 
 #: admin/class-passtep-admin.php:344
 msgid "Modern"
@@ -186,7 +186,7 @@ msgstr "Moderno"
 
 #: admin/class-passtep-admin.php:345
 msgid "Minimal"
-msgstr "Minimal"
+msgstr "Minimalista"
 
 #: admin/class-passtep-admin.php:346
 msgid "Corporate"
@@ -206,7 +206,7 @@ msgstr "Aplicar"
 
 #: admin/class-passtep-admin.php:356
 msgid "Typography"
-msgstr "Tipografías"
+msgstr "Tipografía"
 
 #: admin/class-passtep-admin.php:357
 msgid "Title font"
@@ -222,19 +222,19 @@ msgstr "Grosor del título"
 
 #: admin/class-passtep-admin.php:365
 msgid "Light (300)"
-msgstr "Ligero (300)"
+msgstr "Fina (300)"
 
 #: admin/class-passtep-admin.php:366
 msgid "Regular (400)"
-msgstr "Regular (400)"
+msgstr "Normal (400)"
 
 #: admin/class-passtep-admin.php:367
 msgid "Medium (500)"
-msgstr "Medio (500)"
+msgstr "Media (500)"
 
 #: admin/class-passtep-admin.php:368
 msgid "Semibold (600)"
-msgstr "Semibold (600)"
+msgstr "Seminegrita (600)"
 
 #: admin/class-passtep-admin.php:369
 msgid "Bold (700)"
@@ -242,7 +242,7 @@ msgstr "Negrita (700)"
 
 #: admin/class-passtep-admin.php:370
 msgid "Extra bold (800)"
-msgstr "Extra negrita (800)"
+msgstr "Extranegrita (800)"
 
 #: admin/class-passtep-admin.php:374
 msgid "Title alignment"
@@ -398,18 +398,18 @@ msgstr "Redondeo del campo (px)"
 
 #: admin/class-passtep-admin.php:490
 msgid "Preview"
-msgstr "Previsualización"
+msgstr "Vista previa"
 
 #: admin/class-passtep-admin.php:492
 #: admin/class-passtep-admin.php:571
 #: public/class-passtep-public.php:70
 #: public/class-passtep-public.php:218
 msgid "Cost estimator"
-msgstr "Simulador de costos"
+msgstr "Calculadora de precios"
 
 #: admin/class-passtep-admin.php:493
 msgid "Preview with the selected styles."
-msgstr "Ejemplo de vista previa con los estilos seleccionados."
+msgstr "Vista previa con los estilos elegidos."
 
 #: admin/class-passtep-admin.php:494
 msgid "Select an option"
@@ -417,16 +417,16 @@ msgstr "Selecciona una opción"
 
 #: admin/class-passtep-admin.php:496
 msgid "Calculate"
-msgstr "Simular"
+msgstr "Calcular"
 
 #: admin/class-passtep-admin.php:503
 msgid "Use the controls to edit the calculator visually. The hidden JSON is updated automatically before saving."
-msgstr "Utiliza los controles para editar el simulador de forma visual. El JSON oculto se actualiza automáticamente antes de guardar."
+msgstr "Usa los controles para editar la calculadora de forma visual. El JSON oculto se actualiza automáticamente antes de guardar."
 
 #: admin/class-passtep-admin.php:572
 #: public/class-passtep-public.php:219
 msgid "Choose the options you need and get an instant estimate."
-msgstr "Elige las opciones que necesitas y obtén una estimación automática."
+msgstr "Elige las opciones que necesitas y obtén una estimación al momento."
 
 #: admin/class-passtep-admin.php:577
 #: public/class-passtep-public.php:224
@@ -446,12 +446,12 @@ msgstr "Blog corporativo"
 #: admin/class-passtep-admin.php:585
 #: public/class-passtep-public.php:232
 msgid "Landing page"
-msgstr "Landing page"
+msgstr "Página de aterrizaje"
 
 #: admin/class-passtep-admin.php:586
 #: public/class-passtep-public.php:233
 msgid "Online store"
-msgstr "Tienda en línea"
+msgstr "Tienda online"
 
 #: admin/class-passtep-admin.php:591
 #: public/class-passtep-public.php:238
@@ -471,7 +471,7 @@ msgstr "4-7 páginas"
 #: admin/class-passtep-admin.php:596
 #: public/class-passtep-public.php:243
 msgid "8+ pages"
-msgstr "8+ páginas"
+msgstr "8 páginas o más"
 
 #: admin/class-passtep-admin.php:602
 #: public/class-passtep-public.php:249
@@ -486,11 +486,11 @@ msgstr "Optimización SEO"
 #: admin/class-passtep-admin.php:612
 #: public/class-passtep-public.php:259
 msgid "Monthly support"
-msgstr "Soporte mensual"
+msgstr "Mantenimiento mensual"
 
 #: public/class-passtep-public.php:55
 msgid "The calculator settings are not valid."
-msgstr "La configuración del simulador no es válida."
+msgstr "Los ajustes de la calculadora no son válidos."
 
 #: public/class-passtep-public.php:56
 msgid "Previous"
@@ -512,11 +512,11 @@ msgstr "Paso %1$d de %2$d"
 
 #: public/class-passtep-public.php:61
 msgid "Total calculated from your selections."
-msgstr "Total calculado en función de tus selecciones."
+msgstr "Total calculado según lo que has elegido."
 
 #: public/class-passtep-public.php:71
 msgid "Choose your services and get an instant estimate."
-msgstr "Elige tus servicios y recibe una estimación instantánea."
+msgstr "Elige los servicios y obtén una estimación al momento."
 
 #: public/class-passtep-public.php:94
 msgid "Your selection"
@@ -532,7 +532,7 @@ msgstr "Desplegable"
 
 #: assets/js/passtep-admin.js:9
 msgid "Checkbox"
-msgstr "Casilla"
+msgstr "Casilla de verificación"
 
 #: assets/js/passtep-admin.js:10
 msgid "Number"
@@ -574,7 +574,7 @@ msgstr "El campo \"%s\" debe tener al menos una opción."
 
 #: assets/js/passtep-admin.js:253
 msgid "Option label"
-msgstr "Etiqueta de opción"
+msgstr "Etiqueta de la opción"
 
 #: assets/js/passtep-admin.js:265
 #: assets/js/passtep-admin.js:350
@@ -601,7 +601,7 @@ msgstr "Clave del campo"
 
 #: assets/js/passtep-admin.js:308
 msgid "e.g. service_type"
-msgstr "por ejemplo: service_type"
+msgstr "p. ej., service_type"
 
 #: assets/js/passtep-admin.js:316
 msgid "Label"
@@ -613,11 +613,11 @@ msgstr "Tipo de campo"
 
 #: assets/js/passtep-admin.js:366
 msgid "Dropdown options"
-msgstr "Opciones del select"
+msgstr "Opciones del desplegable"
 
 #: assets/js/passtep-admin.js:373
 msgid "Add option"
-msgstr "Agregar opción"
+msgstr "Añadir opción"
 
 #: assets/js/passtep-admin.js:377
 msgid "New option"
@@ -633,7 +633,7 @@ msgstr "Título del paso"
 
 #: assets/js/passtep-admin.js:424
 msgid "Add field"
-msgstr "Agregar campo"
+msgstr "Añadir campo"
 
 #: assets/js/passtep-admin.js:430
 #: assets/js/passtep-admin.js:695
@@ -646,4 +646,4 @@ msgstr "Nuevo paso"
 
 #: assets/js/passtep-admin.js:740
 msgid "Please fix the calculator errors before saving."
-msgstr "Por favor corrige los errores del simulador antes de guardar."
+msgstr "Corrige los errores de la calculadora antes de guardar."
