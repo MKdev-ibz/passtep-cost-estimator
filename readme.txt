@@ -4,7 +4,7 @@ Tags: calculator, cost estimator, quote, price calculator, form
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.3.0
+Stable tag: 1.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ A lightweight, privacy-friendly price calculator: visitors answer a few steps an
 
 == Description ==
 
-Passtep adds a step-by-step cost calculator to your site. You define the steps, the fields and the price of each option; your visitors pick what they need and see the estimated total at once. It is built for service businesses, shops and freelancers who want to show a ballpark price without making people fill in a contact form first.
+Passtep adds a step-by-step cost calculator to your site. You define the steps, the fields and the price of each option; your visitors pick what they need, step by step, and see the estimated total at the end. It is built for service businesses, shops and freelancers who want to show a ballpark price without making people fill in a contact form first.
 
 **What makes it different**
 
@@ -26,6 +26,9 @@ Passtep adds a step-by-step cost calculator to your site. You define the steps, 
 
 * Visual editor for steps, fields and options. No code required.
 * Field types: dropdown, checkbox and number (quantity × price).
+* Prices with decimals: cents are shown when there are any.
+* Optional breakdown with the price of each selected option above the total.
+* Optional button next to the total, with your own text and link: your contact page, an email address or a phone number.
 * Six style presets: default, modern, minimal, corporate, vibrant and dark.
 * Native WordPress color picker with live preview.
 * Currency setting: euro, US dollar, pound sterling, Mexican, Argentine, Colombian and Chilean peso, Swiss franc. Prices are formatted in the language of the site. Developers can add currencies with the `passtep_currency_options` filter.
@@ -64,6 +67,10 @@ Yes. Because the calculation happens client-side, the full price configuration i
 
 Not at the moment. There is one calculator per site, and you can insert it on as many pages as you like.
 
+= Does the final button send the visitor's selections? =
+
+No. It is a plain link to the address you choose. The selections and the total stay in the visitor's browser.
+
 = Which browsers are supported? =
 
 All evergreen browsers (Chrome, Edge, Firefox, Safari). The plugin uses the CSS `color-mix()` function for dropdown hover states, with a graceful fallback for older browsers.
@@ -81,6 +88,13 @@ Yes. Choose the currency in the Content tab of the editor; the euro is the defau
 5. Six built-in presets. Here, the dark preset applied in the preview.
 
 == Changelog ==
+
+= 1.4.0 - 2026-12-26 =
+* New: optional breakdown with the price of each selected option above the total. Existing calculators do not change: turn it on in the Content tab.
+* New: optional button next to the total, with your own text and link (page, email or phone).
+* Fixed: totals with cents were rounded to whole units. Now 12.50 is shown as 12.50.
+* Fixed: the total was not shown when a field key started with a number.
+* Accessibility: screen readers announce the total when it appears or changes.
 
 = 1.3.0 - 2026-12-15 =
 * The plugin is now called Passtep – Cost Estimator.

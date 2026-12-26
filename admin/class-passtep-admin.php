@@ -71,6 +71,9 @@ class Passtep_Admin {
             'title'       => isset( $config['title'] ) ? sanitize_text_field( $config['title'] ) : '',
             'description' => isset( $config['description'] ) ? sanitize_textarea_field( $config['description'] ) : '',
             'currency'    => ( isset( $config['currency'] ) && array_key_exists( strtoupper( (string) $config['currency'] ), $this->currency_options() ) ) ? strtoupper( (string) $config['currency'] ) : 'EUR',
+            'show_breakdown' => ! empty( $config['show_breakdown'] ),
+            'cta_text'    => isset( $config['cta_text'] ) ? sanitize_text_field( $config['cta_text'] ) : '',
+            'cta_url'     => isset( $config['cta_url'] ) ? esc_url_raw( trim( (string) $config['cta_url'] ), array( 'http', 'https', 'mailto', 'tel' ) ) : '',
             'styles'      => array(
                 'title_font_family'    => $this->sanitize_font_family( $styles_in['title_font_family'] ?? '', $defaults_styles['title_font_family'] ),
                 'title_font_size'      => isset( $styles_in['title_font_size'] ) ? intval( $styles_in['title_font_size'] ) : $defaults_styles['title_font_size'],
@@ -302,6 +305,24 @@ class Passtep_Admin {
                                 <option value="<?php echo esc_attr( $code ); ?>"><?php echo esc_html( $name ); ?></option>
                             <?php endforeach; ?>
                         </select>
+                    </div>
+                    <div class="passtep-admin-field-row">
+                        <span class="passtep-admin-row-label"><?php esc_html_e( 'Breakdown', 'passtep-cost-estimator' ); ?></span>
+                        <label for="passtep-show-breakdown" class="passtep-admin-check">
+                            <input type="checkbox" id="passtep-show-breakdown" />
+                            <?php esc_html_e( 'Show the price of each selected option above the total', 'passtep-cost-estimator' ); ?>
+                        </label>
+                    </div>
+                    <div class="passtep-admin-field-row">
+                        <label for="passtep-cta-url"><?php esc_html_e( 'Final button link', 'passtep-cost-estimator' ); ?></label>
+                        <div>
+                        <input type="text" id="passtep-cta-url" class="passtep-admin-control" placeholder="/contact/" aria-describedby="passtep-cta-help" />
+                        <p class="description" id="passtep-cta-help"><?php esc_html_e( 'Optional button shown with the total, for example to your contact page. It accepts a page address, mailto: or tel:. Leave it empty to hide the button. The selections are not sent.', 'passtep-cost-estimator' ); ?></p>
+                        </div>
+                    </div>
+                    <div class="passtep-admin-field-row">
+                        <label for="passtep-cta-text"><?php esc_html_e( 'Final button text', 'passtep-cost-estimator' ); ?></label>
+                        <input type="text" id="passtep-cta-text" class="passtep-admin-control" placeholder="<?php esc_attr_e( 'Request a quote', 'passtep-cost-estimator' ); ?>" />
                     </div>
                 </div>
                 <div class="passtep-admin-steps" id="passtep-steps"></div>
@@ -549,6 +570,7 @@ class Passtep_Admin {
         $default = array(
             'title'       => __( 'Cost estimator', 'passtep-cost-estimator' ),
             'description' => __( 'Choose the options you need and get an instant estimate.', 'passtep-cost-estimator' ),
+            'show_breakdown' => true,
             'styles'      => $this->get_default_styles(),
             'steps'       => array(
                 array(

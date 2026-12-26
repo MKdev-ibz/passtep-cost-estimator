@@ -71,6 +71,9 @@ class Passtep_Public {
         $description = isset( $config['description'] ) ? $config['description'] : __( 'Choose your services and get an instant estimate.', 'passtep-cost-estimator' );
         $styles = isset( $config['styles'] ) && is_array( $config['styles'] ) ? $config['styles'] : array();
 
+        $cta_url  = isset( $config['cta_url'] ) ? (string) $config['cta_url'] : '';
+        $cta_text = ! empty( $config['cta_text'] ) ? $config['cta_text'] : __( 'Request a quote', 'passtep-cost-estimator' );
+
         $style_map = $this->build_style_map( $styles );
         $style_string = '';
         foreach ( $style_map as $prop => $value ) {
@@ -86,10 +89,21 @@ class Passtep_Public {
             </div>
             <div class="passtep-form"></div>
             <div class="passtep-step-actions"></div>
-            <div class="passtep-total">
+            <?php if ( ! empty( $config['show_breakdown'] ) ) : ?>
+                <div class="passtep-breakdown" hidden>
+                    <p class="passtep-breakdown-title"><?php esc_html_e( 'Your selection', 'passtep-cost-estimator' ); ?></p>
+                    <ul class="passtep-breakdown-list"></ul>
+                </div>
+            <?php endif; ?>
+            <div class="passtep-total" aria-live="polite">
                 <?php esc_html_e( 'Estimated total:', 'passtep-cost-estimator' ); ?> <span class="passtep-total-value">0</span>
             </div>
             <div class="passtep-results"></div>
+            <?php if ( '' !== $cta_url ) : ?>
+                <div class="passtep-cta" hidden>
+                    <a class="passtep-step-button button-primary" href="<?php echo esc_url( $cta_url, array( 'http', 'https', 'mailto', 'tel' ) ); ?>"><?php echo esc_html( $cta_text ); ?></a>
+                </div>
+            <?php endif; ?>
         </div>
         <?php
         return ob_get_clean();
@@ -203,6 +217,7 @@ class Passtep_Public {
         $default = array(
             'title'       => __( 'Cost estimator', 'passtep-cost-estimator' ),
             'description' => __( 'Choose the options you need and get an instant estimate.', 'passtep-cost-estimator' ),
+            'show_breakdown' => true,
             'styles'      => $this->get_default_styles(),
             'steps'       => array(
                 array(

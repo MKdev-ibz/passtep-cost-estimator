@@ -8,15 +8,15 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-15T16:32:46+01:00\n"
-"Project-Id-Version: Passtep – Cost Estimator 1.3.0\n"
+"POT-Creation-Date: 2026-12-26T22:06:37+01:00\n"
+"Project-Id-Version: Passtep – Cost Estimator 1.4.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/passtep-cost-estimator\n"
 "X-Domain: passtep-cost-estimator\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
 #: passtep-cost-estimator.php:3
-#: admin/class-passtep-admin.php:196
+#: admin/class-passtep-admin.php:199
 msgid "Passtep – Cost Estimator"
 msgstr ""
 
@@ -51,416 +51,441 @@ msgstr ""
 
 #. translators: %d is the step number (fallback label when the user leaves the title empty).
 #. translators: %d: step number.
-#: admin/class-passtep-admin.php:114
+#: admin/class-passtep-admin.php:117
 #: assets/js/passtep-admin.js:398
 #, js-format,php-format
 msgid "Step %d"
 msgstr ""
 
-#: admin/class-passtep-admin.php:161
+#: admin/class-passtep-admin.php:164
 #: assets/js/passtep-admin.js:339
 #: assets/js/passtep-admin.js:432
-#: assets/js/passtep-admin.js:678
+#: assets/js/passtep-admin.js:697
 msgid "Option 1"
 msgstr ""
 
-#: admin/class-passtep-admin.php:197
+#: admin/class-passtep-admin.php:200
 msgid "Set up the cost calculator and customize the options your visitors can choose."
 msgstr ""
 
-#: admin/class-passtep-admin.php:203
+#: admin/class-passtep-admin.php:206
 msgid "Shortcode quick start"
 msgstr ""
 
-#: admin/class-passtep-admin.php:204
+#: admin/class-passtep-admin.php:207
 msgid "Add this shortcode to any page or post:"
 msgstr ""
 
-#: admin/class-passtep-admin.php:217
+#: admin/class-passtep-admin.php:220
 msgid "Euro (€)"
 msgstr ""
 
-#: admin/class-passtep-admin.php:218
+#: admin/class-passtep-admin.php:221
 msgid "US dollar ($)"
 msgstr ""
 
-#: admin/class-passtep-admin.php:219
+#: admin/class-passtep-admin.php:222
 msgid "Pound sterling (£)"
 msgstr ""
 
-#: admin/class-passtep-admin.php:220
+#: admin/class-passtep-admin.php:223
 msgid "Mexican peso ($)"
 msgstr ""
 
-#: admin/class-passtep-admin.php:221
+#: admin/class-passtep-admin.php:224
 msgid "Argentine peso ($)"
 msgstr ""
 
-#: admin/class-passtep-admin.php:222
+#: admin/class-passtep-admin.php:225
 msgid "Colombian peso ($)"
 msgstr ""
 
-#: admin/class-passtep-admin.php:223
+#: admin/class-passtep-admin.php:226
 msgid "Chilean peso ($)"
 msgstr ""
 
-#: admin/class-passtep-admin.php:224
+#: admin/class-passtep-admin.php:227
 msgid "Swiss franc (CHF)"
 msgstr ""
 
-#: admin/class-passtep-admin.php:284
+#: admin/class-passtep-admin.php:287
 msgid "Content"
 msgstr ""
 
-#: admin/class-passtep-admin.php:285
+#: admin/class-passtep-admin.php:288
 msgid "Styles"
 msgstr ""
 
-#: admin/class-passtep-admin.php:288
+#: admin/class-passtep-admin.php:291
 msgid "Set up the options your visitors will see in each step of the calculator."
 msgstr ""
 
-#: admin/class-passtep-admin.php:291
+#: admin/class-passtep-admin.php:294
 msgid "Calculator title"
 msgstr ""
 
-#: admin/class-passtep-admin.php:295
+#: admin/class-passtep-admin.php:298
 msgid "Description"
 msgstr ""
 
-#: admin/class-passtep-admin.php:299
+#: admin/class-passtep-admin.php:302
 msgid "Currency"
 msgstr ""
 
-#: admin/class-passtep-admin.php:308
-msgid "Add step"
+#: admin/class-passtep-admin.php:310
+msgid "Breakdown"
 msgstr ""
 
 #: admin/class-passtep-admin.php:313
-msgid "Customize the calculator styles to match your site."
+msgid "Show the price of each selected option above the total"
 msgstr ""
 
-#: admin/class-passtep-admin.php:316
-msgid "Presets"
+#: admin/class-passtep-admin.php:317
+msgid "Final button link"
 msgstr ""
 
-#: admin/class-passtep-admin.php:318
-msgid "Choose a preset"
-msgstr ""
-
-#: admin/class-passtep-admin.php:321
-msgid "— Choose one —"
-msgstr ""
-
-#: admin/class-passtep-admin.php:322
-msgid "Default"
-msgstr ""
-
-#: admin/class-passtep-admin.php:323
-msgid "Modern"
+#: admin/class-passtep-admin.php:320
+msgid "Optional button shown with the total, for example to your contact page. It accepts a page address, mailto: or tel:. Leave it empty to hide the button. The selections are not sent."
 msgstr ""
 
 #: admin/class-passtep-admin.php:324
-msgid "Minimal"
+msgid "Final button text"
 msgstr ""
 
 #: admin/class-passtep-admin.php:325
-msgid "Corporate"
-msgstr ""
-
-#: admin/class-passtep-admin.php:326
-msgid "Vibrant"
-msgstr ""
-
-#: admin/class-passtep-admin.php:327
-msgid "Dark"
+#: public/class-passtep-public.php:75
+msgid "Request a quote"
 msgstr ""
 
 #: admin/class-passtep-admin.php:329
-msgid "Apply"
+msgid "Add step"
 msgstr ""
 
-#: admin/class-passtep-admin.php:335
-msgid "Typography"
+#: admin/class-passtep-admin.php:334
+msgid "Customize the calculator styles to match your site."
 msgstr ""
 
-#: admin/class-passtep-admin.php:336
-msgid "Title font"
+#: admin/class-passtep-admin.php:337
+msgid "Presets"
 msgstr ""
 
-#: admin/class-passtep-admin.php:338
-msgid "Title size (px)"
+#: admin/class-passtep-admin.php:339
+msgid "Choose a preset"
 msgstr ""
 
 #: admin/class-passtep-admin.php:342
-msgid "Title weight"
+msgid "— Choose one —"
+msgstr ""
+
+#: admin/class-passtep-admin.php:343
+msgid "Default"
 msgstr ""
 
 #: admin/class-passtep-admin.php:344
-msgid "Light (300)"
+msgid "Modern"
 msgstr ""
 
 #: admin/class-passtep-admin.php:345
-msgid "Regular (400)"
+msgid "Minimal"
 msgstr ""
 
 #: admin/class-passtep-admin.php:346
-msgid "Medium (500)"
+msgid "Corporate"
 msgstr ""
 
 #: admin/class-passtep-admin.php:347
-msgid "Semibold (600)"
+msgid "Vibrant"
 msgstr ""
 
 #: admin/class-passtep-admin.php:348
-msgid "Bold (700)"
+msgid "Dark"
 msgstr ""
 
-#: admin/class-passtep-admin.php:349
-msgid "Extra bold (800)"
-msgstr ""
-
-#: admin/class-passtep-admin.php:353
-msgid "Title alignment"
-msgstr ""
-
-#: admin/class-passtep-admin.php:355
-msgid "Left"
+#: admin/class-passtep-admin.php:350
+msgid "Apply"
 msgstr ""
 
 #: admin/class-passtep-admin.php:356
-msgid "Center"
+msgid "Typography"
 msgstr ""
 
 #: admin/class-passtep-admin.php:357
-msgid "Right"
+msgid "Title font"
 msgstr ""
 
-#: admin/class-passtep-admin.php:360
-msgid "Text font"
+#: admin/class-passtep-admin.php:359
+msgid "Title size (px)"
 msgstr ""
 
-#: admin/class-passtep-admin.php:362
-msgid "Text size (px)"
+#: admin/class-passtep-admin.php:363
+msgid "Title weight"
+msgstr ""
+
+#: admin/class-passtep-admin.php:365
+msgid "Light (300)"
+msgstr ""
+
+#: admin/class-passtep-admin.php:366
+msgid "Regular (400)"
+msgstr ""
+
+#: admin/class-passtep-admin.php:367
+msgid "Medium (500)"
 msgstr ""
 
 #: admin/class-passtep-admin.php:368
-msgid "Colors"
+msgid "Semibold (600)"
 msgstr ""
 
-#: admin/class-passtep-admin.php:371
-msgid "Title color"
+#: admin/class-passtep-admin.php:369
+msgid "Bold (700)"
 msgstr ""
 
-#: admin/class-passtep-admin.php:372
-msgid "Text color"
-msgstr ""
-
-#: admin/class-passtep-admin.php:373
-msgid "Primary color"
+#: admin/class-passtep-admin.php:370
+msgid "Extra bold (800)"
 msgstr ""
 
 #: admin/class-passtep-admin.php:374
-msgid "Accent color"
+msgid "Title alignment"
 msgstr ""
 
-#: admin/class-passtep-admin.php:375
-msgid "Background color"
+#: admin/class-passtep-admin.php:376
+msgid "Left"
 msgstr ""
 
-#: admin/class-passtep-admin.php:386
-msgid "Buttons"
+#: admin/class-passtep-admin.php:377
+msgid "Center"
+msgstr ""
+
+#: admin/class-passtep-admin.php:378
+msgid "Right"
+msgstr ""
+
+#: admin/class-passtep-admin.php:381
+msgid "Text font"
+msgstr ""
+
+#: admin/class-passtep-admin.php:383
+msgid "Text size (px)"
 msgstr ""
 
 #: admin/class-passtep-admin.php:389
+msgid "Colors"
+msgstr ""
+
+#: admin/class-passtep-admin.php:392
+msgid "Title color"
+msgstr ""
+
+#: admin/class-passtep-admin.php:393
+msgid "Text color"
+msgstr ""
+
+#: admin/class-passtep-admin.php:394
+msgid "Primary color"
+msgstr ""
+
+#: admin/class-passtep-admin.php:395
+msgid "Accent color"
+msgstr ""
+
+#: admin/class-passtep-admin.php:396
+msgid "Background color"
+msgstr ""
+
+#: admin/class-passtep-admin.php:407
+msgid "Buttons"
+msgstr ""
+
+#: admin/class-passtep-admin.php:410
 msgid "Button color"
 msgstr ""
 
-#: admin/class-passtep-admin.php:390
+#: admin/class-passtep-admin.php:411
 msgid "Button text color"
 msgstr ""
 
-#: admin/class-passtep-admin.php:391
+#: admin/class-passtep-admin.php:412
 msgid "Button hover color"
 msgstr ""
 
-#: admin/class-passtep-admin.php:400
+#: admin/class-passtep-admin.php:421
 msgid "Button radius (px)"
 msgstr ""
 
-#: admin/class-passtep-admin.php:406
+#: admin/class-passtep-admin.php:427
 msgid "Container"
 msgstr ""
 
-#: admin/class-passtep-admin.php:408
+#: admin/class-passtep-admin.php:429
 msgid "Container radius (px)"
 msgstr ""
 
-#: admin/class-passtep-admin.php:412
+#: admin/class-passtep-admin.php:433
 msgid "Padding (px)"
 msgstr ""
 
-#: admin/class-passtep-admin.php:416
+#: admin/class-passtep-admin.php:437
 msgid "Max width (px)"
 msgstr ""
 
-#: admin/class-passtep-admin.php:420
+#: admin/class-passtep-admin.php:441
 msgid "Shadow"
 msgstr ""
 
-#: admin/class-passtep-admin.php:422
+#: admin/class-passtep-admin.php:443
 msgid "No shadow"
 msgstr ""
 
-#: admin/class-passtep-admin.php:423
+#: admin/class-passtep-admin.php:444
 msgid "Soft"
 msgstr ""
 
-#: admin/class-passtep-admin.php:424
+#: admin/class-passtep-admin.php:445
 msgid "Medium"
 msgstr ""
 
-#: admin/class-passtep-admin.php:425
+#: admin/class-passtep-admin.php:446
 msgid "Strong"
 msgstr ""
 
-#: admin/class-passtep-admin.php:429
+#: admin/class-passtep-admin.php:450
 msgid "Border color"
 msgstr ""
 
-#: admin/class-passtep-admin.php:433
+#: admin/class-passtep-admin.php:454
 msgid "Border width (px)"
 msgstr ""
 
-#: admin/class-passtep-admin.php:437
+#: admin/class-passtep-admin.php:458
 msgid "Border style"
 msgstr ""
 
-#: admin/class-passtep-admin.php:439
+#: admin/class-passtep-admin.php:460
 msgid "Solid"
 msgstr ""
 
-#: admin/class-passtep-admin.php:440
+#: admin/class-passtep-admin.php:461
 msgid "Dashed"
 msgstr ""
 
-#: admin/class-passtep-admin.php:441
+#: admin/class-passtep-admin.php:462
 msgid "Dotted"
 msgstr ""
 
-#: admin/class-passtep-admin.php:442
+#: admin/class-passtep-admin.php:463
 msgid "No border"
 msgstr ""
 
-#: admin/class-passtep-admin.php:448
+#: admin/class-passtep-admin.php:469
 msgid "Form fields"
 msgstr ""
 
-#: admin/class-passtep-admin.php:450
+#: admin/class-passtep-admin.php:471
 msgid "Field background color"
 msgstr ""
 
-#: admin/class-passtep-admin.php:454
+#: admin/class-passtep-admin.php:475
 msgid "Field text color"
 msgstr ""
 
-#: admin/class-passtep-admin.php:458
+#: admin/class-passtep-admin.php:479
 msgid "Field border color"
 msgstr ""
 
-#: admin/class-passtep-admin.php:462
+#: admin/class-passtep-admin.php:483
 msgid "Field radius (px)"
 msgstr ""
 
-#: admin/class-passtep-admin.php:469
+#: admin/class-passtep-admin.php:490
 msgid "Preview"
 msgstr ""
 
-#: admin/class-passtep-admin.php:471
-#: admin/class-passtep-admin.php:550
+#: admin/class-passtep-admin.php:492
+#: admin/class-passtep-admin.php:571
 #: public/class-passtep-public.php:70
-#: public/class-passtep-public.php:204
+#: public/class-passtep-public.php:218
 msgid "Cost estimator"
 msgstr ""
 
-#: admin/class-passtep-admin.php:472
+#: admin/class-passtep-admin.php:493
 msgid "Preview with the selected styles."
 msgstr ""
 
-#: admin/class-passtep-admin.php:473
+#: admin/class-passtep-admin.php:494
 msgid "Select an option"
 msgstr ""
 
-#: admin/class-passtep-admin.php:475
+#: admin/class-passtep-admin.php:496
 msgid "Calculate"
 msgstr ""
 
-#: admin/class-passtep-admin.php:482
+#: admin/class-passtep-admin.php:503
 msgid "Use the controls to edit the calculator visually. The hidden JSON is updated automatically before saving."
 msgstr ""
 
-#: admin/class-passtep-admin.php:551
-#: public/class-passtep-public.php:205
+#: admin/class-passtep-admin.php:572
+#: public/class-passtep-public.php:219
 msgid "Choose the options you need and get an instant estimate."
 msgstr ""
 
-#: admin/class-passtep-admin.php:555
-#: public/class-passtep-public.php:209
+#: admin/class-passtep-admin.php:577
+#: public/class-passtep-public.php:224
 msgid "Project type"
 msgstr ""
 
-#: admin/class-passtep-admin.php:559
-#: public/class-passtep-public.php:213
+#: admin/class-passtep-admin.php:581
+#: public/class-passtep-public.php:228
 msgid "Service type"
 msgstr ""
 
-#: admin/class-passtep-admin.php:562
-#: public/class-passtep-public.php:216
+#: admin/class-passtep-admin.php:584
+#: public/class-passtep-public.php:231
 msgid "Corporate blog"
 msgstr ""
 
-#: admin/class-passtep-admin.php:563
-#: public/class-passtep-public.php:217
+#: admin/class-passtep-admin.php:585
+#: public/class-passtep-public.php:232
 msgid "Landing page"
 msgstr ""
 
-#: admin/class-passtep-admin.php:564
-#: public/class-passtep-public.php:218
+#: admin/class-passtep-admin.php:586
+#: public/class-passtep-public.php:233
 msgid "Online store"
 msgstr ""
 
-#: admin/class-passtep-admin.php:569
-#: public/class-passtep-public.php:223
+#: admin/class-passtep-admin.php:591
+#: public/class-passtep-public.php:238
 msgid "Number of pages"
 msgstr ""
 
-#: admin/class-passtep-admin.php:572
-#: public/class-passtep-public.php:226
+#: admin/class-passtep-admin.php:594
+#: public/class-passtep-public.php:241
 msgid "1-3 pages"
 msgstr ""
 
-#: admin/class-passtep-admin.php:573
-#: public/class-passtep-public.php:227
+#: admin/class-passtep-admin.php:595
+#: public/class-passtep-public.php:242
 msgid "4-7 pages"
 msgstr ""
 
-#: admin/class-passtep-admin.php:574
-#: public/class-passtep-public.php:228
+#: admin/class-passtep-admin.php:596
+#: public/class-passtep-public.php:243
 msgid "8+ pages"
 msgstr ""
 
-#: admin/class-passtep-admin.php:580
-#: public/class-passtep-public.php:234
+#: admin/class-passtep-admin.php:602
+#: public/class-passtep-public.php:249
 msgid "Extras"
 msgstr ""
 
-#: admin/class-passtep-admin.php:584
-#: public/class-passtep-public.php:238
+#: admin/class-passtep-admin.php:606
+#: public/class-passtep-public.php:253
 msgid "SEO optimization"
 msgstr ""
 
-#: admin/class-passtep-admin.php:590
-#: public/class-passtep-public.php:244
+#: admin/class-passtep-admin.php:612
+#: public/class-passtep-public.php:259
 msgid "Monthly support"
 msgstr ""
 
@@ -494,7 +519,11 @@ msgstr ""
 msgid "Choose your services and get an instant estimate."
 msgstr ""
 
-#: public/class-passtep-public.php:90
+#: public/class-passtep-public.php:94
+msgid "Your selection"
+msgstr ""
+
+#: public/class-passtep-public.php:99
 msgid "Estimated total:"
 msgstr ""
 
@@ -608,14 +637,14 @@ msgid "Add field"
 msgstr ""
 
 #: assets/js/passtep-admin.js:430
-#: assets/js/passtep-admin.js:676
+#: assets/js/passtep-admin.js:695
 msgid "New field"
 msgstr ""
 
-#: assets/js/passtep-admin.js:672
+#: assets/js/passtep-admin.js:691
 msgid "New step"
 msgstr ""
 
-#: assets/js/passtep-admin.js:721
+#: assets/js/passtep-admin.js:740
 msgid "Please fix the calculator errors before saving."
 msgstr ""

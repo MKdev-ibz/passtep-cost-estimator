@@ -91,10 +91,15 @@
     margin-bottom: 0.85rem;
 }
 
-.passtep-admin-field-row label {
+.passtep-admin-field-row label,
+.passtep-admin-row-label {
     font-weight: 600;
     color: #111827;
     font-size: 0.92rem;
+}
+
+.passtep-admin-field-row label.passtep-admin-check {
+    font-weight: 400;
 }
 
 .passtep-admin-control {

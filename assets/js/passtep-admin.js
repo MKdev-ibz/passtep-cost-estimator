@@ -628,6 +628,25 @@
             });
         }
 
+        var breakdownInput = container.querySelector('#passtep-show-breakdown');
+        if (breakdownInput) {
+            breakdownInput.checked = !!config.show_breakdown;
+            breakdownInput.addEventListener('change', function () {
+                config.show_breakdown = breakdownInput.checked;
+                serializeConfig(config, textarea);
+            });
+        }
+
+        [['cta_url', '#passtep-cta-url'], ['cta_text', '#passtep-cta-text']].forEach(function (pair) {
+            var input = container.querySelector(pair[1]);
+            if (!input) return;
+            input.value = config[pair[0]] || '';
+            input.addEventListener('input', function () {
+                config[pair[0]] = input.value;
+                serializeConfig(config, textarea);
+            });
+        });
+
         titleInput.addEventListener('input', function () {
             updateConfigState(function (nextConfig) {
                 nextConfig.title = titleInput.value;

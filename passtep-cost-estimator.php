@@ -3,7 +3,7 @@
  * Plugin Name:       Passtep – Cost Estimator
  * Plugin URI:        https://desarrollowebdigital.com/plugins/step-cost-estimator/
  * Description:       Multi-step cost calculator. Configure steps, fields (dropdown, checkbox, number) with prices and complete style controls from the admin. Embed with the [passtep-cost-estimator] shortcode.
- * Version:           1.3.0
+ * Version:           1.4.0
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Desarrollo Web Digital
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'PASSTEP_VERSION', '1.3.0' );
+define( 'PASSTEP_VERSION', '1.4.0' );
 define( 'PASSTEP_FILE', __FILE__ );
 define( 'PASSTEP_DIR', plugin_dir_path( PASSTEP_FILE ) );
 define( 'PASSTEP_URL', plugin_dir_url( PASSTEP_FILE ) );

@@ -270,6 +270,57 @@
   font-weight: 500;
 }
 
+.passtep-breakdown {
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+}
+
+.passtep-breakdown[hidden],
+.passtep-cta[hidden] {
+  display: none;
+}
+
+.passtep-breakdown-title {
+  margin: 0 0 0.75rem;
+  font-weight: 700;
+}
+
+.passtep-calculator .passtep-breakdown-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.passtep-breakdown-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0;
+  padding: 0.35rem 0;
+}
+
+.passtep-breakdown-price {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.passtep-breakdown + .passtep-total {
+  margin-top: 1rem;
+}
+
+.passtep-cta {
+  margin-top: 1.5rem;
+}
+
+.passtep-calculator .passtep-cta a.passtep-step-button {
+  display: inline-block;
+  box-sizing: border-box;
+  text-align: center;
+  text-decoration: none;
+  color: var(--passtep-button-text-color, #ffffff);
+}
+
 .passtep-total {
   border-top: 1px solid rgba(15, 23, 42, 0.08);
   margin-top: 2rem;

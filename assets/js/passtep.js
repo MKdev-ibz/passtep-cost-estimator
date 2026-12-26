@@ -9,16 +9,21 @@
         return I18N[key] || fallback;
     }
 
-    function formatCurrency(value) {
+    function hasCents(value) {
+        return Math.round(value * 100) % 100 !== 0;
+    }
+
+    // Con céntimos, los decimales propios de la moneda (el peso chileno no tiene); si no, sin decimales.
+    function formatCurrency(value, withCents) {
+        var options = { style: 'currency', currency: CURRENCY };
+        if (!withCents) {
+            options.minimumFractionDigits = 0;
+            options.maximumFractionDigits = 0;
+        }
         try {
-            return new Intl.NumberFormat(LOCALE, {
-                style: 'currency',
-                currency: CURRENCY,
-                minimumFractionDigits: 0,
-                maximumFractionDigits: 0,
-            }).format(value);
+            return new Intl.NumberFormat(LOCALE, options).format(value);
         } catch (error) {
-            return String(Math.round(value)) + ' ' + CURRENCY;
+            return value.toFixed(withCents ? 2 : 0) + ' ' + CURRENCY;
         }
     }
 
@@ -265,10 +270,13 @@
         var totalElement = container.querySelector('.passtep-total-value');
         var totalBox = container.querySelector('.passtep-total');
         var resultsElement = container.querySelector('.passtep-results');
+        var breakdownBox = container.querySelector('.passtep-breakdown');
+        var ctaBox = container.querySelector('.passtep-cta');
 
         var currentStep = 0;
         var showFinalTotal = false;
         var currentTotal = 0;
+        var currentLines = [];
 
         function updateStepVisibility() {
             steps.forEach(function (stepElement, index) {
@@ -280,10 +288,36 @@
             renderTotalVisibility();
         }
 
+        function renderBreakdown(withCents) {
+            var list = breakdownBox.querySelector('.passtep-breakdown-list');
+            list.innerHTML = '';
+            currentLines.forEach(function (line) {
+                var item = document.createElement('li');
+                var label = document.createElement('span');
+                var price = document.createElement('span');
+                label.textContent = line.label;
+                price.className = 'passtep-breakdown-price';
+                price.textContent = formatCurrency(line.price, withCents);
+                item.appendChild(label);
+                item.appendChild(document.createTextNode(' '));
+                item.appendChild(price);
+                list.appendChild(item);
+            });
+        }
+
         function renderTotalVisibility() {
+            if (breakdownBox) breakdownBox.hidden = !showFinalTotal || !currentLines.length;
+            if (ctaBox) {
+                ctaBox.hidden = !showFinalTotal;
+                // Un solo botón destacado a la vez.
+                nextButton.classList.toggle('button-primary', !showFinalTotal);
+            }
+
             if (showFinalTotal) {
+                var withCents = hasCents(currentTotal) || (!!breakdownBox && currentLines.some(function (line) { return hasCents(line.price); }));
+                if (breakdownBox) renderBreakdown(withCents);
                 totalBox.style.display = 'block';
-                totalElement.textContent = formatCurrency(currentTotal);
+                totalElement.textContent = formatCurrency(currentTotal, withCents);
                 resultsElement.textContent = t('totalNote', 'Total calculated from your selections.');
             } else {
                 totalBox.style.display = 'none';
@@ -292,38 +326,42 @@
             }
         }
 
-        function calculateTotal() {
-            var total = 0;
+        // Una línea por cada opción elegida: texto y precio.
+        function getLines() {
+            var lines = [];
             config.steps.forEach(function (step) {
-                step.fields.forEach(function (field) {
+                (step.fields || []).forEach(function (field) {
+                    // Por atributo y no por #id: un id que empieza por número no es un selector válido.
                     if (field.type === 'select') {
-                        var btn = container.querySelector('#' + field.id + '-btn');
-                        if (!btn) return;
-                        var selectedIndex = parseInt(btn.dataset.selectedIndex, 10) || 0;
-                        var selectedOption = field.options[selectedIndex];
-
-                        if (selectedOption && selectedOption.price) {
-                            total += parseFloat(selectedOption.price) || 0;
+                        var btn = container.querySelector('[data-field-id="' + field.id + '"]');
+                        var selectedOption = btn && field.options[parseInt(btn.dataset.selectedIndex, 10) || 0];
+                        if (selectedOption) {
+                            lines.push({ label: field.label + ': ' + selectedOption.label, price: parseFloat(selectedOption.price) || 0 });
                         }
+                        return;
                     }
 
-                    if (field.type === 'checkbox') {
-                        var checkbox = container.querySelector('#' + field.id);
-                        if (checkbox && checkbox.checked) {
-                            total += parseFloat(field.price || 0);
-                        }
+                    var input = container.querySelector('input[name="' + field.id + '"]');
+                    if (!input) return;
+
+                    if (field.type === 'checkbox' && input.checked) {
+                        lines.push({ label: field.label, price: parseFloat(field.price) || 0 });
                     }
 
                     if (field.type === 'number') {
-                        var numberInput = container.querySelector('#' + field.id);
-                        if (numberInput) {
-                            total += parseFloat(numberInput.value || 0) * parseFloat(field.price || 0);
+                        var quantity = parseFloat(input.value) || 0;
+                        if (quantity) {
+                            lines.push({ label: field.label + ' × ' + quantity.toLocaleString(LOCALE), price: quantity * (parseFloat(field.price) || 0) });
                         }
                     }
                 });
             });
+            return lines;
+        }
 
-            currentTotal = total;
+        function calculateTotal() {
+            currentLines = getLines();
+            currentTotal = currentLines.reduce(function (sum, line) { return sum + line.price; }, 0);
             if (showFinalTotal) {
                 renderTotalVisibility();
             }
